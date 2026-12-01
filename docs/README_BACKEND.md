@@ -47,7 +47,8 @@ Requisitos: Node.js 20.9 o superior y un proyecto Supabase.
 2. Copia `.env.example` a `.env.local`.
 3. Configura `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` en `.env.local`.
 4. Aplica `supabase/migrations/20261121000000_quiz_schema.sql` en el proyecto Supabase.
-5. Inicia la aplicación con `npm run dev`.
+5. Ejecuta `supabase/verify_quiz_schema.sql` en el SQL Editor de Supabase para comprobar tablas, columnas, RLS, restricciones e `apply_game_answer`.
+6. Inicia la aplicación con `npm run dev`.
 
 La clave `service_role` es secreta: úsala solo en el servidor, no la pongas en variables `NEXT_PUBLIC_*`, no la incluyas en el código y no la subas al repositorio. Para desplegar, configura ambas variables en el entorno de Vercel.
 
@@ -64,6 +65,14 @@ Se agregó `getSupabaseConfig()` en `src/server/supabase-config.js`. Esta funci�
 
 Se añadieron pruebas unitarias en `tests/unit/supabase-config.test.js` para la limpieza de espacios, variables faltantes, URLs inválidas y esquemas no permitidos. Estas pruebas no requieren conectarse a un proyecto Supabase ni utilizan credenciales reales.
 
+## Segunda entrega backend: esquema y permisos
+
+La migración `supabase/migrations/20261121000000_quiz_schema.sql` define las tablas de sesiones y resultados, restricciones de puntaje y alias, el índice de clasificación y la función transaccional `apply_game_answer`. Activa RLS en ambas tablas y restringe la ejecución de esa función a `service_role`; las llamadas privilegiadas se realizan únicamente desde el backend.
+
+Se agregó `supabase/verify_quiz_schema.sql` como verificación de solo lectura para ejecutar después de aplicar la migración. Comprueba las tablas y columnas requeridas, RLS y ausencia de políticas o permisos directos para `public`, `anon` o `authenticated`, los permisos mínimos de `service_role`, unicidad de `game_results.game_id`, índice de clasificación y configuración/permisos de la función. Si una condición no se cumple, la verificación termina con una excepción descriptiva.
+
+Esta entrega prepara una comprobación repetible, pero no aplica ni certifica el esquema de una instancia remota: para eso hay que ejecutar la migración y el verificador con acceso al proyecto Supabase del equipo.
+
 ## Verificación
 
 ```powershell
@@ -75,10 +84,9 @@ En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` complet
 
 ## Siguientes entregas planificadas
 
-1. Aplicar y verificar el esquema Supabase y sus permisos.
-2. Comprobar persistencia, recuperación y expiración de sesiones.
-3. Verificar respuestas idempotentes y guardado único del resultado final.
-4. Comprobar la clasificación: top cinco, desempates, lista vacía y fallos de lectura.
-5. Ejecutar y registrar las pruebas de aceptación P1–P7 y preparar la configuración de despliegue.
+1. Comprobar persistencia, recuperación y expiración de sesiones.
+2. Verificar respuestas idempotentes y guardado único del resultado final.
+3. Comprobar la clasificación: top cinco, desempates, lista vacía y fallos de lectura.
+4. Ejecutar y registrar las pruebas de aceptación P1–P7 y preparar la configuración de despliegue.
 
-Las entregas describen trabajo pendiente y deben convertirse en cambios verificables; no implican que la base de datos real ya haya sido configurada o probada.
+La comprobación remota del esquema también queda pendiente hasta ejecutar ambos archivos SQL en el proyecto Supabase del equipo. Las entregas siguientes describen trabajo pendiente y no implican que la base de datos real ya haya sido configurada o probada.
