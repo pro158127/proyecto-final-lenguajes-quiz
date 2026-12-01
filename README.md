@@ -36,6 +36,7 @@ Los escenarios manuales P1–P7 deben registrarse en la tabla de pruebas del roa
 
 ## Documentación
 
+- [Documentación del backend](docs/README_BACKEND.md)
 - [Interfaces del frontend y llamadas API](docs/FRONTEND_INTERFACES.md)
 - [Requisitos](docs/REQUISITOS.md)
 - [Arquitectura y módulos](docs/ARQUITECTURA.md)
