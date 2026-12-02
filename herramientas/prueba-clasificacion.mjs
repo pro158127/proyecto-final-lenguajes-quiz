@@ -14,15 +14,18 @@
  *      con 0 o 10 puntos, así que no entra en el top cinco de P5.
  * En total quedan siete resultados guardados.
  */
+// Los dos 90 se llaman al revés del orden alfabético (primero "zeta", luego "alfa"): así un
+// desempate por alias, en vez de por orden de registro, hace fallar la prueba. No llevan
+// número en el prefijo porque ese número decidiría el orden alfabético antes que el nombre.
 const PARTIDAS_P5 = [
   { alias: 'P5-1 50', aciertos: 5 },
-  { alias: 'P5-2 90 primera', aciertos: 9 },
-  { alias: 'P5-3 90 segunda', aciertos: 9 },
+  { alias: 'P5 90 zeta', aciertos: 9 },
+  { alias: 'P5 90 alfa', aciertos: 9 },
   { alias: 'P5-4 20', aciertos: 2 },
   { alias: 'P5-5 80', aciertos: 8 },
   { alias: 'P5-6 100', aciertos: 10 },
 ];
-const TOP_ESPERADO = ['P5-6 100', 'P5-2 90 primera', 'P5-3 90 segunda', 'P5-5 80', 'P5-1 50'];
+const TOP_ESPERADO = ['P5-6 100', 'P5 90 zeta', 'P5 90 alfa', 'P5-5 80', 'P5-1 50'];
 const OPCIONES = ['A', 'B', 'C', 'D'];
 
 const HOSTS_LOCALES = ['localhost', '127.0.0.1', '[::1]'];
@@ -111,9 +114,9 @@ async function principal() {
 
   const coincide = items.map((item) => item.alias).join('|') === TOP_ESPERADO.join('|');
   console.log(coincide
-    ? 'P5 CORRECTA: 100, 90, 90, 80, 50, y entre los 90 va primero la registrada antes.'
+    ? 'P5 CORRECTA: 100, 90, 90, 80, 50, y entre los 90 va primero la registrada antes ("zeta").'
     : 'La lista NO coincide con la esperada de P5. Si ya había partidas guardadas, es normal que\n'
-      + 'aparezcan: P5 supone un historial vacío. Revisa el orden de las filas "P5-" a mano.');
+      + 'aparezcan: P5 supone un historial vacío. Revisa el orden de las filas "P5" a mano.');
   process.exitCode = coincide ? 0 : 2;
 }
 
