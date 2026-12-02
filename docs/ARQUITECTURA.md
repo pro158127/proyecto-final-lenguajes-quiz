@@ -20,7 +20,8 @@ El backend valida y calcula el puntaje; no confía en un total calculado solo po
 ```text
 .
 ├── app/
-│   ├── page.js                           # Inicio
+│   ├── page.js                           # Portada temporal de prueba del backend
+│   ├── backend-test-panel.js             # Cliente de prueba de los endpoints
 │   ├── game/[gameId]/page.js             # Pregunta y retroalimentación
 │   ├── result/[gameId]/page.js           # Resultado final
 │   ├── leaderboard/page.js              # Clasificación
@@ -46,7 +47,7 @@ El backend valida y calcula el puntaje; no confía en un total calculado solo po
 │       ├── http.js                      # Errores y respuestas HTTP
 │       └── repositories/                # Acceso Supabase a sesiones/resultados
 ├── tests/unit/                          # Pruebas puras del dominio
-├── tests/api/                           # Pruebas futuras de contratos HTTP
+├── tests/api/                           # Contratos HTTP y ciclo de vida del backend
 ├── tests/manual/                        # Registro P1–P7
 ├── .env.example
 ├── package.json
@@ -61,10 +62,10 @@ Los Route Handlers usan runtime Node.js. Las páginas/componentes llaman al clie
 |---|---|---|---|
 | Definición y requisitos | Tema, diez preguntas, estructura y plan | RF-03; RNF-07/08 | Banco y documentación revisados |
 | Dominio del juego | Alias, Pregunta, Partida, secuencia, puntaje y finalización | RF-01 a RF-04, RF-07/08; U1–U3 | Reglas ejecutables aisladas de interfaz y base de datos |
-| Interfaz Next.js | Inicio, juego, progreso, feedback, resultado, replay | RF-01 a RF-04, RF-07/08, RF-12; RNF-04/09 | Flujo usable con teclado y ventana estrecha |
+| Interfaz Next.js | Inicio, juego, progreso, feedback, resultado, replay | RF-01 a RF-04, RF-07/08, RF-12; RNF-04/09 | Panel temporal prueba creación, recuperación y respuestas; pantallas finales pendientes |
 | API Next.js | Validación HTTP y contratos JSON entre UI y lógica | RF-01 a RF-12; RNF-03/05 | Route Handlers según `CONTRATOS_API.md` |
 | Datos Supabase | Sesiones temporales y resultados finales; clasificación | RF-05/06; RNF-05 | Persistencia única, recuperación y orden estable |
-| Pruebas y calidad | Unitarias, API y escenarios manuales | RNF-06; P1–P7 | U1–U3 y P1–P7 documentadas |
+| Pruebas y calidad | Unitarias, API y escenarios manuales | RNF-06; P1–P7 | U1–U3, flujo API con doble de Supabase y P1–P7 documentadas |
 | Despliegue y entrega | Variables seguras, Vercel, README, ZIP y sustentación | RNF-02/08/entrega | Copia limpia y demo reproducible |
 | Gestión del equipo | Aportes, revisión y commits | RNF-07 y rúbrica de control de versiones | Más de seis commits útiles por persona |
 
@@ -91,7 +92,7 @@ Tablas sugeridas `game_sessions` y `game_results`. `game_sessions` conserva el p
 | `created_at` | timestamp con zona horaria | Generado por la base de datos |
 | `game_id` | UUID | Clave única de la sesión de juego para impedir doble inserción por reintento |
 
-Consulta de clasificación: ordenar por `score DESC`, luego por `sequence ASC` (consecutivo generado al insertar) y limitar a cinco. Esto conserva exactamente el orden de registro incluso si dos marcas de tiempo coinciden. El diseño de acceso (RLS/políticas) y claves se configura antes de conectar la aplicación. Nunca incluir una clave `service_role` en `public/`.
+Consulta de clasificación: ordenar por `score DESC`, luego por `sequence ASC` (consecutivo generado al insertar) y limitar a cinco. Esto conserva exactamente el orden de registro incluso si dos marcas de tiempo coinciden. RLS está habilitado en las dos tablas, sin políticas para `public`, `anon` ni `authenticated`. La migración revoca sus permisos directos y concede a `service_role` únicamente las operaciones requeridas por el backend. El esquema remoto se aplicó y verificó el 2 de diciembre de 2026 con `supabase/verify_quiz_schema.sql`. Nunca incluir una clave privilegiada en `public/`.
 
 ## Configuración
 
@@ -109,6 +110,5 @@ Consulta de clasificación: ordenar por `score DESC`, luego por `sequence ASC` (
 
 - Nombre visual definitivo de la trivia.
 - Identificadores GitHub de integrantes para responsables formales.
-- Configurar credenciales Supabase y aplicar la migración en el proyecto del equipo.
 - Configurar Vercel para el repositorio y añadir variables de entorno.
 - Confirmar la política automática para limpiar sesiones expiradas.
