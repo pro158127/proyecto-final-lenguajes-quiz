@@ -23,7 +23,7 @@ La API usa las rutas descritas en [CONTRATOS_API.md](docs/CONTRATOS_API.md). Par
 
 ## Pruebas
 
-Ejecuta `npm test`. Las pruebas unitarias U1–U3 y las validaciones de alias y selección se ejecutan con el test runner integrado de Node.js, sin navegador ni conexión a Supabase.
+Ejecuta `npm test`. Las pruebas unitarias U1–U3, las validaciones de alias y selección, y las pruebas de ciclo de vida de la API se ejecutan con el test runner integrado de Node.js, sin navegador ni conexión a Supabase. Las pruebas API usan un doble aislado de Supabase; no escriben datos en el proyecto remoto.
 
 Los escenarios manuales P1–P7 deben registrarse en la tabla de pruebas del roadmap/README cuando la interfaz esté integrada. Aún no se han ejecutado.
 

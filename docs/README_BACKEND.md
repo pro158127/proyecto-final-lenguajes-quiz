@@ -71,7 +71,9 @@ La migración `supabase/migrations/20261121000000_quiz_schema.sql` define las ta
 
 Se agregó `supabase/verify_quiz_schema.sql` como verificación de solo lectura para ejecutar después de aplicar la migración. Comprueba las tablas y columnas requeridas, RLS y ausencia de políticas o permisos directos para `public`, `anon` o `authenticated`, los permisos mínimos de `service_role`, unicidad de `game_results.game_id`, índice de clasificación y configuración/permisos de la función. Si una condición no se cumple, la verificación termina con una excepción descriptiva.
 
-El 2 de diciembre de 2026 se aplicó la migración en el proyecto Supabase del equipo y el verificador terminó con `Success. No rows returned`. También se comprobó el recorrido local de creación y recuperación de una sesión: `POST /api/games` respondió `201`, `GET /api/games/{gameId}` respondió `200` y el registro quedó persistido en `game_sessions`. Esto no cubre todavía la finalización/idempotencia, expiración ni la clasificación.
+El 2 de diciembre de 2026 se aplicó la migración en el proyecto Supabase del equipo y el verificador terminó con `Success. No rows returned`. También se comprobó el recorrido local de creación y recuperación de una sesión: `POST /api/games` respondió `201`, `GET /api/games/{gameId}` respondió `200` y el registro quedó persistido en `game_sessions`. Ese smoke test real no cubrió finalización, idempotencia, expiración ni clasificación; las pruebas automatizadas siguientes cubren el ciclo de vida mediante un doble aislado.
+
+`tests/api/game-lifecycle.test.js` añade dos pruebas de recorrido por los Route Handlers con un doble aislado del cliente Supabase. Comprueban creación/recuperación, diez respuestas, resultado final único, reintentos idénticos y expiración; no realizan escrituras remotas. La prueba real contra Supabase sigue limitada a creación y recuperación de sesión.
 
 ## Verificación
 
@@ -80,15 +82,15 @@ npm test
 npm run build
 ```
 
-En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` completó correctamente. Esto verifica el código y la compilación, pero no sustituye la comprobación de conexión contra el proyecto Supabase real.
+En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` completó correctamente. El 2 de diciembre de 2026, `npm test` pasó con 19 pruebas: las dos nuevas pruebas de ciclo de vida y las 17 existentes. La suite no requiere conexión a Supabase; el verificador SQL y el smoke test anterior son las comprobaciones realizadas contra la instancia real.
 
 ## Plan de cierre del backend en cuatro commits
 
 | Commit | Alcance | Estado |
 |---|---|---|
 | 1. `fix(supabase): enforce least-privilege quiz schema` | Restringir permisos y añadir la verificación repetible del esquema; aplicar y verificar en Supabase. | Hecho |
-| 2. `test(backend): cover persistent game lifecycle` | Cubrir creación, recuperación, expiración, respuestas repetidas y guardado único del resultado final; corregir cualquier fallo encontrado. | Pendiente |
-| 3. `test(backend): verify leaderboard and storage failures` | Cubrir top cinco, desempates, ranking vacío, límites y errores de persistencia/lectura sin respuestas exitosas falsas. | Pendiente |
-| 4. `test(backend): complete API acceptance checks` | Ejecutar el flujo completo de API y documentar evidencia de los escenarios backend y configuración de despliegue. | Pendiente |
+| 2. `test(backend): cubrir el ciclo de vida de partidas` | Cubrir creación, recuperación, expiración, respuestas repetidas y guardado único del resultado final; corregir cualquier fallo encontrado. | Hecho: 2 pruebas API nuevas; `npm test` pasa 19/19. |
+| 3. `test(backend): verificar clasificación y fallos de almacenamiento` | Cubrir top cinco, desempates, ranking vacío, límites y errores de persistencia/lectura sin respuestas exitosas falsas. | Pendiente |
+| 4. `test(backend): completar aceptación de la API` | Ejecutar el flujo completo de API y documentar evidencia de los escenarios backend y configuración de despliegue. | Pendiente |
 
-El recorrido local confirmado hasta ahora solo crea y recupera una sesión. Los commits pendientes completarán las pruebas de ciclo de vida, clasificación y aceptación; no se marcarán como terminados antes de verificar sus resultados.
+El smoke test local confirmado contra Supabase crea y recupera una sesión. Las pruebas automatizadas simulan la persistencia para cubrir el ciclo completo sin escribir datos remotos. Los commits pendientes cubrirán la clasificación y la aceptación restante.

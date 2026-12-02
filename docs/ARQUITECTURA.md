@@ -46,7 +46,7 @@ El backend valida y calcula el puntaje; no confía en un total calculado solo po
 │       ├── http.js                      # Errores y respuestas HTTP
 │       └── repositories/                # Acceso Supabase a sesiones/resultados
 ├── tests/unit/                          # Pruebas puras del dominio
-├── tests/api/                           # Pruebas futuras de contratos HTTP
+├── tests/api/                           # Contratos HTTP y ciclo de vida del backend
 ├── tests/manual/                        # Registro P1–P7
 ├── .env.example
 ├── package.json
@@ -64,7 +64,7 @@ Los Route Handlers usan runtime Node.js. Las páginas/componentes llaman al clie
 | Interfaz Next.js | Inicio, juego, progreso, feedback, resultado, replay | RF-01 a RF-04, RF-07/08, RF-12; RNF-04/09 | Flujo usable con teclado y ventana estrecha |
 | API Next.js | Validación HTTP y contratos JSON entre UI y lógica | RF-01 a RF-12; RNF-03/05 | Route Handlers según `CONTRATOS_API.md` |
 | Datos Supabase | Sesiones temporales y resultados finales; clasificación | RF-05/06; RNF-05 | Persistencia única, recuperación y orden estable |
-| Pruebas y calidad | Unitarias, API y escenarios manuales | RNF-06; P1–P7 | U1–U3 y P1–P7 documentadas |
+| Pruebas y calidad | Unitarias, API y escenarios manuales | RNF-06; P1–P7 | U1–U3, flujo API con doble de Supabase y P1–P7 documentadas |
 | Despliegue y entrega | Variables seguras, Vercel, README, ZIP y sustentación | RNF-02/08/entrega | Copia limpia y demo reproducible |
 | Gestión del equipo | Aportes, revisión y commits | RNF-07 y rúbrica de control de versiones | Más de seis commits útiles por persona |
 
