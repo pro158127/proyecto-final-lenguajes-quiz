@@ -28,13 +28,9 @@ export default function VistaPregunta({ estado, alias, alSeleccionar, alConfirma
   const enunciado = useRef(null);
   const botonPrincipal = useRef(null);
   const mensajeFallo = useRef(null);
-  const preguntaAnterior = useRef(pregunta.id);
 
-  // Al pasar de pregunta, el teclado y el lector de pantalla empiezan en el enunciado.
-  useEffect(() => {
-    if (preguntaAnterior.current !== pregunta.id) enunciado.current.focus();
-    preguntaAnterior.current = pregunta.id;
-  }, [pregunta.id]);
+  // Con cada pregunta, el teclado y el lector de pantalla empiezan en el enunciado.
+  useEffect(() => enunciado.current.focus(), [pregunta.id]);
 
   // El foco va adonde está el siguiente paso.
   useEffect(() => {
@@ -61,7 +57,9 @@ export default function VistaPregunta({ estado, alias, alSeleccionar, alConfirma
       return <Boton key="inicio" variante="secundario" href="/">{textos.comunes.volverInicio}</Boton>;
     }
     if (fallo?.accion === 'recuperar-partida' || fallo?.accion === 'ver-resultado') {
-      return <Boton key="recuperar" ref={botonPrincipal} onClick={alRecuperar}>{textos.partida.actualizar}</Boton>;
+      // Al recargar una partida terminada, la pantalla pasa sola al resultado.
+      const rotulo = fallo.accion === 'ver-resultado' ? textos.partida.verResultado : textos.partida.actualizar;
+      return <Boton key="recuperar" ref={botonPrincipal} onClick={alRecuperar}>{rotulo}</Boton>;
     }
     const texto = enviando ? textos.partida.enviando
       : fallo?.accion === 'reintentar' ? textos.comunes.reintentar

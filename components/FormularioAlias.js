@@ -56,7 +56,8 @@ export default function FormularioAlias() {
         autoComplete="nickname"
       />
       {fallo && !fallo.campo && <p className={estilos.aviso} role="alert">{fallo.mensaje}</p>}
-      <Boton type="submit" anchoCompleto disabled={cargando}>{textoBoton}</Boton>
+      {/* aria-disabled conserva el foco; los dobles envíos los frena `enviando`. */}
+      <Boton type="submit" anchoCompleto aria-disabled={cargando}>{textoBoton}</Boton>
     </form>
   );
 }

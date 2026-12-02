@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { leerUltimoAlias } from '../src/client/almacen-alias.js';
 import { useNuevaPartida } from '../src/client/ganchos/use-nueva-partida.js';
 import { cargarClasificacion } from '../src/client/logica/clasificacion.js';
@@ -15,6 +15,12 @@ export default function PantallaClasificacion() {
   const [intento, setIntento] = useState(0);
   const [alias, setAlias] = useState(null);
   const { crear, creando, fallo } = useNuevaPartida();
+  const titulo = useRef(null);
+
+  // Al terminar de cargar (o fallar), el foco vuelve a un punto conocido.
+  useEffect(() => {
+    if (estado.fase !== 'cargando') titulo.current.focus();
+  }, [estado.fase]);
 
   useEffect(() => setAlias(leerUltimoAlias()), []);
 
@@ -32,7 +38,7 @@ export default function PantallaClasificacion() {
   return (
     <main className={estilos.clasificacion}>
       <div>
-        <h1 className={estilos.titulo}>{textos.clasificacion.titulo}</h1>
+        <h1 className={estilos.titulo} ref={titulo} tabIndex={-1}>{textos.clasificacion.titulo}</h1>
         <p className={estilos.descripcion}>{textos.clasificacion.descripcion}</p>
       </div>
 
@@ -57,7 +63,7 @@ export default function PantallaClasificacion() {
       <div className={estilos.acciones}>
         {alias ? (
           <>
-            <Boton variante="secundario" onClick={() => crear(alias)} disabled={creando}>{textoRepetir}</Boton>
+            <Boton variante="secundario" onClick={() => crear(alias)} aria-disabled={creando}>{textoRepetir}</Boton>
             <Boton variante="enlace" href="/">{textos.comunes.volverInicio}</Boton>
           </>
         ) : (

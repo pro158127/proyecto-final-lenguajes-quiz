@@ -14,7 +14,8 @@
   cursor: pointer;
 }
 
-.boton:disabled {
+.boton:disabled,
+.boton[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
 }

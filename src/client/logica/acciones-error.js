@@ -7,6 +7,8 @@
 /** @type {Readonly<Record<string, AccionError>>} */
 const ACCIONES = Object.freeze({
   INVALID_ALIAS: 'corregir-alias',
+  // La opción queda bloqueada tras un fallo; recargar la pregunta permite elegir una válida.
+  INVALID_ANSWER: 'recuperar-partida',
   QUESTION_OUT_OF_ORDER: 'recuperar-partida',
   QUESTION_ALREADY_ANSWERED: 'recuperar-partida',
   GAME_ALREADY_COMPLETED: 'ver-resultado',

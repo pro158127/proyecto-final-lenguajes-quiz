@@ -84,7 +84,7 @@ export default function PantallaResultado({ idPartida }) {
       <div className={estilos.acciones}>
         <Boton anchoCompleto href="/leaderboard">{textos.comunes.verClasificacion}</Boton>
         {/* RF7: otra partida con el mismo alias; las anteriores no se tocan. */}
-        <Boton anchoCompleto variante="secundario" onClick={() => crear(resultado.alias)} disabled={creando}>
+        <Boton anchoCompleto variante="secundario" onClick={() => crear(resultado.alias)} aria-disabled={creando}>
           {textoRepetir}
         </Boton>
         <Boton variante="enlace" href="/">{textos.resultado.cambiarAlias}</Boton>
