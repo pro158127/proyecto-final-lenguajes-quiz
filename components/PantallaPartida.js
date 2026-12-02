@@ -1,15 +1,17 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { leerAlias } from '../src/client/almacen-alias.js';
 import { estadoInicial, reducirPartida } from '../src/client/logica/estado-partida.js';
 import { repositorioPartidas } from '../src/client/repositorios/index.js';
 import { textos } from '../src/client/textos.js';
-import Boton from './Boton.js';
+import ErrorPantalla from './ErrorPantalla.js';
 import VistaPregunta from './VistaPregunta.js';
 
 /** @param {{ idPartida: string }} propiedades */
 export default function PantallaPartida({ idPartida }) {
+  const router = useRouter();
   const [estado, despachar] = useReducer(reducirPartida, estadoInicial);
   const [intento, setIntento] = useState(0);
   const [alias, setAlias] = useState(null);
@@ -27,6 +29,12 @@ export default function PantallaPartida({ idPartida }) {
     );
     return () => { vigente = false; };
   }, [idPartida, intento]);
+
+  // Una partida terminada se muestra en su propia ruta. Se reemplaza la entrada del historial
+  // para que "atrás" no devuelva a una partida que ya no admite respuestas.
+  useEffect(() => {
+    if (estado.fase === 'terminada') router.replace(`/result/${idPartida}`);
+  }, [estado.fase, idPartida, router]);
 
   const recuperar = () => setIntento((numero) => numero + 1);
   const seleccionar = useCallback((idOpcion) => despachar({ tipo: 'seleccionar', idOpcion }), []);
@@ -47,31 +55,24 @@ export default function PantallaPartida({ idPartida }) {
     }
   }
 
-  if (estado.fase === 'cargando') {
+  if (estado.fase === 'cargando' || estado.fase === 'terminada') {
     return (
       <main className="contenedor">
-        <p role="status">{textos.partida.cargando}</p>
+        <p role="status">
+          {estado.fase === 'cargando' ? textos.partida.cargando : textos.resultado.cargando}
+        </p>
       </main>
     );
   }
 
   if (estado.fase === 'error') {
     return (
-      <main className="contenedor">
-        <h1>{textos.partida.noDisponible}</h1>
-        <p role="alert">{estado.mensaje}</p>
-        {estado.accion !== 'volver-inicio' && <Boton onClick={recuperar}>{textos.comunes.reintentar}</Boton>}
-        <Boton variante="secundario" href="/">{textos.comunes.volverInicio}</Boton>
-      </main>
-    );
-  }
-
-  if (estado.fase === 'terminada') {
-    return (
-      <main className="contenedor">
-        <h1>{textos.partida.terminada}</h1>
-        <Boton variante="secundario" href="/">{textos.comunes.volverInicio}</Boton>
-      </main>
+      <ErrorPantalla
+        titulo={textos.partida.noDisponible}
+        mensaje={estado.mensaje}
+        accion={estado.accion}
+        alReintentar={recuperar}
+      />
     );
   }
 
