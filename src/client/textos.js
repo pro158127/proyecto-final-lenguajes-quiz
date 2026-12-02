@@ -46,7 +46,20 @@ export const textos = Object.freeze({
     jugarDeNuevo: 'Jugar de nuevo',
     cambiarAlias: 'Cambiar alias',
   }),
+  clasificacion: Object.freeze({
+    titulo: 'Clasificación',
+    descripcion: 'Las cinco mejores partidas guardadas',
+    cargando: 'Cargando la clasificación…',
+    noDisponible: 'No pudimos cargar la clasificación',
+    vacia: 'Aquí todavía no hay nadie… ¡estrénalo!',
+    posicion: (numero) => `Posición ${numero}`,
+    detalle: (aciertos, errores) => `${aciertos} ${aciertos === 1 ? 'acierto' : 'aciertos'}`
+      + ` · ${errores} ${errores === 1 ? 'error' : 'errores'}`,
+    puntos: 'pts',
+    jugar: 'Jugar',
+  }),
   comunes: Object.freeze({
+    verClasificacion: 'Ver clasificación',
     reintentar: 'Reintentar',
     volverInicio: 'Volver al inicio',
   }),

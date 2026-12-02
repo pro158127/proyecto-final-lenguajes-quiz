@@ -1,0 +1,66 @@
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.8125rem 1rem 0.8125rem 0.875rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-medio);
+  background: var(--color-superficie);
+}
+
+.posicion {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radio-pildora);
+  background: var(--color-fondo);
+  color: var(--color-tinta-700);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.primero {
+  background: var(--color-amarillo);
+  color: var(--color-azul-oscuro);
+}
+
+.segundo {
+  background: var(--color-borde);
+}
+
+.tercero {
+  background: var(--color-bronce);
+  color: var(--color-superficie);
+}
+
+.datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
+.alias {
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.detalle {
+  color: var(--color-tinta-500);
+  font-size: 0.75rem;
+}
+
+.marcador {
+  flex-shrink: 0;
+}
+
+.puntaje {
+  color: var(--color-azul);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
