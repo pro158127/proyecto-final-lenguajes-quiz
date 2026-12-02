@@ -1,9 +1,111 @@
-:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172033; background: #f3f6fb; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; }
-.shell { max-width: 760px; margin: 0 auto; padding: 12vh 24px; }
-.eyebrow { color: #3457a4; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-h1 { max-width: 680px; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.08; }
-p { font-size: 1.1rem; line-height: 1.65; }
-.note { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ccd5e4; color: #4b5870; font-size: .95rem; }
-a { color: #214eaa; }
+/* Variables de diseño tomadas de Figma (página 01 · Design System). */
+:root {
+  color-scheme: light;
+
+  /* Neutros */
+  --color-fondo: #fffbf5;
+  --color-superficie: #ffffff;
+  --color-tinta-900: #1a1a1c;
+  --color-tinta-700: #3d3d41;
+  --color-tinta-500: #6b6b70;
+  --color-borde: #e5e0d6; /* Solo decorativo. */
+  --color-borde-control: #8a8272; /* Bordes de campos y opciones (contraste AA). */
+
+  /* Bandera */
+  --color-amarillo: #fcd116;
+  --color-azul: #003893;
+  --color-rojo: #ce1126;
+  --color-azul-oscuro: #002663;
+  --color-amarillo-suave: #fff3cd;
+  --color-azul-suave: #e6eef9;
+
+  /* Estados. Los tonos "texto" son los ajustados para contraste AA. */
+  --color-acierto: #1e9e5a;
+  --color-acierto-texto: #187a46;
+  --color-acierto-suave: #e6f7ec;
+  --color-error: #d63636;
+  --color-error-texto: #b42323;
+  --color-error-suave: #faebeb;
+  --color-bronce: #99602a;
+
+  /* Tipografía */
+  --fuente-base: var(--fuente-inter), system-ui, sans-serif;
+  --texto-etiqueta: 0.8125rem; /* 13 px */
+  --texto-cuerpo: 1.0625rem; /* 17 px */
+  --texto-subtitulo: 1.25rem; /* 20 px */
+  --texto-titulo: 1.75rem; /* 28 px */
+  --texto-destacado: 2.75rem; /* 44 px */
+
+  /* Radios */
+  --radio-pequeno: 12px;
+  --radio-medio: 14px;
+  --radio-grande: 20px;
+  --radio-pildora: 999px;
+
+  /* Espaciado */
+  --espacio-1: 0.5rem;
+  --espacio-2: 0.75rem;
+  --espacio-3: 1.25rem;
+  --espacio-4: 1.5rem;
+  --espacio-5: 3rem;
+
+  /* Anchos de contenido */
+  --ancho-partida: 720px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fuente-base);
+  font-size: var(--texto-cuerpo);
+  line-height: 1.5;
+  color: var(--color-tinta-900);
+  background: var(--color-fondo);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(var(--texto-titulo), 6vw, var(--texto-destacado));
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-azul);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-azul);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  max-width: var(--ancho-partida);
+  margin: 0 auto;
+  padding: var(--espacio-5) var(--espacio-3);
+  text-align: center;
+}
+
+.antetitulo {
+  color: var(--color-azul);
+  font-size: var(--texto-etiqueta);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nota {
+  color: var(--color-tinta-500);
+  font-size: var(--texto-etiqueta);
+}

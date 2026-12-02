@@ -1,11 +1,16 @@
-export default function HomePage() {
+import Boton from '../components/Boton.js';
+import { textos } from '../src/client/textos.js';
+
+export default function PaginaInicio() {
   return (
-    <main className="shell">
-      <p className="eyebrow">Reto Quiz · Colombia</p>
-      <h1>¿Qué tanto sabes de los regionalismos de Colombia?</h1>
-      <p>Una trivia de diez preguntas para recorrer palabras y expresiones de distintas regiones.</p>
-      <p className="note">La interfaz del juego está en desarrollo. El contrato de la API y las reglas del backend ya están definidos.</p>
-      <a href="/api/leaderboard">Consultar la API de clasificación</a>
+    <main className="contenedor">
+      <p className="antetitulo">{textos.nombreApp}</p>
+      <h1>{textos.inicio.titulo}</h1>
+      <p>{textos.inicio.descripcion}</p>
+      <Boton variante="secundario" href="/api/leaderboard" prefetch={false}>
+        {textos.inicio.consultarClasificacion}
+      </Boton>
+      <p className="nota">{textos.inicio.enConstruccion}</p>
     </main>
   );
 }
