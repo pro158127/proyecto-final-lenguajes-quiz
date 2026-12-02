@@ -8,6 +8,9 @@
  *                    ▲                          │
  *                    └──(continuar)── retroalimentacion ──(continuar en la décima)──► terminada
  *   Desde cargando también se llega a terminada o a error.
+ *
+ * Si un envío falla, la opción queda bloqueada: el servidor pudo haberla aceptado, así que
+ * "Reintentar" reenvía la misma y recibe la respuesta original.
  */
 import { CODIGOS_CLIENTE } from '../api/error-api.js';
 import { textos } from '../textos.js';
@@ -18,7 +21,8 @@ import { accionParaError } from './acciones-error.js';
 /**
  * @typedef {{ fase: 'cargando' }
  *   | { fase: 'respondiendo', pregunta: import('../tipos.js').Pregunta,
- *       seleccion: import('../tipos.js').IdOpcion | null, enviando: boolean, fallo: Fallo | null }
+ *       seleccion: import('../tipos.js').IdOpcion | null, enviando: boolean, fallo: Fallo | null,
+ *       bloqueada: boolean }
  *   | { fase: 'retroalimentacion', pregunta: import('../tipos.js').Pregunta,
  *       seleccion: import('../tipos.js').IdOpcion, esCorrecta: boolean,
  *       idCorrecta: import('../tipos.js').IdOpcion,
@@ -54,7 +58,7 @@ function estadoDeError(error) {
 }
 
 function estadoRespondiendo(pregunta) {
-  return { fase: 'respondiendo', pregunta, seleccion: null, enviando: false, fallo: null };
+  return { fase: 'respondiendo', pregunta, seleccion: null, enviando: false, fallo: null, bloqueada: false };
 }
 
 function estadoDePartida(partida) {
@@ -68,7 +72,8 @@ function estadoDePartida(partida) {
 }
 
 function conEnvioFallido(estado, error) {
-  return { ...estado, enviando: false, fallo: { mensaje: error.message, accion: accionParaError(error) } };
+  const fallo = { mensaje: error.message, accion: accionParaError(error) };
+  return { ...estado, enviando: false, bloqueada: true, fallo };
 }
 
 /** La respuesta debe ser de la pregunta enviada y traer con qué continuar. */
@@ -111,7 +116,8 @@ export function reducirPartida(estado, accion) {
     case 'fallo':
       return estadoDeError(accion.error);
     case 'seleccionar': {
-      const existe = puedeEditar && estado.pregunta.options.some((opcion) => opcion.id === accion.idOpcion);
+      const existe = puedeEditar && !estado.bloqueada
+        && estado.pregunta.options.some((opcion) => opcion.id === accion.idOpcion);
       return existe ? { ...estado, seleccion: accion.idOpcion, fallo: null } : estado;
     }
     case 'confirmar':

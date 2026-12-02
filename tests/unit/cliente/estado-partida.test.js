@@ -13,7 +13,7 @@ const respondiendo = () => recibir({ status: 'IN_PROGRESS', question: pregunta }
 
 test('RF2: una partida en curso muestra la pregunta vigente sin nada marcado', () => {
   assert.deepEqual(respondiendo(), {
-    fase: 'respondiendo', pregunta, seleccion: null, enviando: false, fallo: null,
+    fase: 'respondiendo', pregunta, seleccion: null, enviando: false, fallo: null, bloqueada: false,
   });
 });
 
@@ -95,7 +95,7 @@ test('las marcas solo aparecen con la retroalimentación', () => {
 test('continuar muestra la siguiente pregunta limpia, sin pedirla de nuevo', () => {
   const estado = aplicar(enviando(), respuesta(), { tipo: 'continuar' });
   assert.deepEqual(estado, {
-    fase: 'respondiendo', pregunta: siguiente, seleccion: null, enviando: false, fallo: null,
+    fase: 'respondiendo', pregunta: siguiente, seleccion: null, enviando: false, fallo: null, bloqueada: false,
   });
   assert.equal(reducirPartida(estado, { tipo: 'continuar' }), estado);
 });
@@ -116,6 +116,19 @@ test('un envío fallido conserva la selección, no muestra marcas y permite rein
   assert.equal(estado.fallo.accion, 'reintentar');
   assert.equal(marcaDeOpcion(estado, 'B'), 'normal');
   assert.equal(reducirPartida(estado, { tipo: 'confirmar' }).enviando, true);
+});
+
+test('tras un envío fallido la opción queda bloqueada y reintentar reenvía la misma', () => {
+  const fallido = aplicar(enviando('B'), {
+    tipo: 'envio-fallido', error: new ErrorApi('SIN_CONEXION', 'Sin conexión.'),
+  });
+  assert.equal(fallido.bloqueada, true);
+  assert.equal(reducirPartida(fallido, { tipo: 'seleccionar', idOpcion: 'C' }), fallido);
+
+  const reintento = reducirPartida(fallido, { tipo: 'confirmar' });
+  assert.equal(reintento.enviando, true);
+  assert.equal(reintento.seleccion, 'B');
+  assert.equal(reintento.bloqueada, true);
 });
 
 test('una respuesta incompleta o de otra pregunta no cuenta como aceptada', () => {

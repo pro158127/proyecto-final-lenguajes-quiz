@@ -21,12 +21,13 @@ import estilos from './PantallaPartida.module.css';
  * @param {() => void} propiedades.alRecuperar
  */
 export default function VistaPregunta({ estado, alias, alSeleccionar, alConfirmar, alContinuar, alRecuperar }) {
-  const { pregunta, seleccion, fallo = null, enviando = false } = estado;
+  const { pregunta, seleccion, fallo = null, enviando = false, bloqueada = false } = estado;
   const respondida = estado.fase === 'retroalimentacion';
 
   const formulario = useRef(null);
   const enunciado = useRef(null);
   const botonPrincipal = useRef(null);
+  const mensajeFallo = useRef(null);
   const preguntaAnterior = useRef(pregunta.id);
 
   // Al pasar de pregunta, el teclado y el lector de pantalla empiezan en el enunciado.
@@ -38,7 +39,8 @@ export default function VistaPregunta({ estado, alias, alSeleccionar, alConfirma
   // El foco va adonde está el siguiente paso.
   useEffect(() => {
     if (fallo?.accion === 'elegir-opcion') formulario.current.querySelector('input').focus();
-    else if (respondida || fallo) botonPrincipal.current?.focus();
+    // Si la acción es un enlace (sin botón al que enfocar), el foco va al mensaje.
+    else if (respondida || fallo) (botonPrincipal.current ?? mensajeFallo.current)?.focus();
   }, [respondida, fallo]);
 
   function enviar(evento) {
@@ -79,7 +81,7 @@ export default function VistaPregunta({ estado, alias, alSeleccionar, alConfirma
       </div>
 
       <form className={estilos.formulario} ref={formulario} onSubmit={enviar} noValidate>
-        <fieldset className={estilos.opciones} aria-describedby="enunciado" disabled={enviando || respondida}>
+        <fieldset className={estilos.opciones} aria-describedby="enunciado" disabled={enviando || respondida || bloqueada}>
           <legend className="solo-lectores">{textos.partida.leyendaOpciones}</legend>
           {pregunta.options.map((opcion) => (
             <OpcionRespuesta
@@ -102,7 +104,7 @@ export default function VistaPregunta({ estado, alias, alSeleccionar, alConfirma
             </p>
           )}
         </div>
-        {fallo && <p className={estilos.error} role="alert">{fallo.mensaje}</p>}
+        {fallo && <p className={estilos.error} role="alert" ref={mensajeFallo} tabIndex={-1}>{fallo.mensaje}</p>}
 
         <div className={estilos.acciones}>{accionPrincipal()}</div>
       </form>
