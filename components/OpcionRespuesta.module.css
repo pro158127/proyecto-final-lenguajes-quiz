@@ -1,0 +1,100 @@
+.opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 62px;
+  padding: 1rem 1.125rem;
+  border: 1.5px solid var(--color-borde-control);
+  border-radius: var(--radio-medio);
+  background: var(--color-superficie);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Oculto a la vista, pero sigue siendo enfocable (no usar display: none). */
+.radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.letra {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--color-borde-control);
+  border-radius: var(--radio-pildora);
+  background: var(--color-fondo);
+  color: var(--color-tinta-700);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.texto {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.opcion:has(.radio:checked) {
+  border-color: var(--color-azul);
+  box-shadow: 0 0 0 1px var(--color-azul);
+}
+
+.radio:checked + .letra {
+  border-color: var(--color-azul);
+  background: var(--color-azul);
+  color: var(--color-superficie);
+}
+
+.opcion:has(.radio:focus-visible) {
+  outline: 3px solid var(--color-azul);
+  outline-offset: 3px;
+}
+
+/* Opciones bloqueadas mientras se envía o se muestra la retroalimentación. */
+.opcion:has(.radio:disabled) {
+  cursor: default;
+}
+
+.icono {
+  margin-left: auto;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Las marcas van después de la regla de selección para prevalecer sobre ella. */
+.opcion.correcta {
+  border-color: var(--color-acierto-texto);
+  background: var(--color-acierto-suave);
+  box-shadow: none;
+}
+
+.opcion.correcta .letra {
+  border-color: var(--color-acierto-texto);
+  background: var(--color-acierto-texto);
+  color: var(--color-superficie);
+}
+
+.opcion.correcta .icono {
+  color: var(--color-acierto-texto);
+}
+
+.opcion.incorrecta {
+  border-color: var(--color-error-texto);
+  background: var(--color-error-suave);
+  box-shadow: none;
+}
+
+.opcion.incorrecta .letra {
+  border-color: var(--color-error-texto);
+  background: var(--color-error-texto);
+  color: var(--color-superficie);
+}
+
+.opcion.incorrecta .icono {
+  color: var(--color-error-texto);
+}

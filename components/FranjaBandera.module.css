@@ -1,0 +1,10 @@
+.franja {
+  height: 6px;
+  /* Tres franjas iguales, como en el diseño. */
+  background: linear-gradient(
+    to right,
+    var(--color-amarillo) 0 33.33%,
+    var(--color-azul) 33.33% 66.66%,
+    var(--color-rojo) 66.66% 100%
+  );
+}

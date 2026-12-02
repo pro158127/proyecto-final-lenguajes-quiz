@@ -1,21 +1,13 @@
-import BackendTestPanel from './backend-test-panel.js';
+import FormularioAlias from '../components/FormularioAlias.js';
+import { textos } from '../src/client/textos.js';
 
-export default function HomePage() {
+export default function PaginaInicio() {
   return (
-    <main className="shell">
-      <header className="intro">
-        <p className="eyebrow">Reto Quiz · Colombia</p>
-        <h1>Prueba de conexión con el backend</h1>
-        <p>
-          Crea una partida y recupérala desde la API para comprobar que el despliegue puede
-          guardar y consultar datos.
-        </p>
-      </header>
-      <BackendTestPanel />
-      <p className="security-note">
-        Esta página solo llama a rutas del servidor. Las credenciales de Supabase nunca se envían
-        al navegador.
-      </p>
+    <main className="contenedor">
+      <p className="antetitulo">{textos.nombreApp}</p>
+      <h1>{textos.inicio.titulo}</h1>
+      <p>{textos.inicio.descripcion}</p>
+      <FormularioAlias />
     </main>
   );
 }
