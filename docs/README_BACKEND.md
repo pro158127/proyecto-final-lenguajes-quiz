@@ -41,7 +41,7 @@ Las respuestas son JSON y llevan `Cache-Control: no-store`. Los fallos de almace
 
 ## Panel provisional de prueba
 
-La portada `/` sirve temporalmente para comprobar el backend desplegado: crea una partida, la recupera, permite enviar las diez respuestas y consultar el resultado guardado. Usa `fetch` al mismo origen y no necesita ni expone credenciales de Supabase en el navegador. Cada prueba que se inicia crea una sesión real; si se completan las diez preguntas, también agrega un resultado a la clasificación. Esta herramienta no reemplaza las pantallas finales del juego.
+La portada `/` sirve temporalmente para comprobar el backend local o desplegado: crea una partida, la recupera, permite enviar las diez respuestas, consultar el resultado guardado y leer los cinco mejores resultados. Usa `fetch` al mismo origen y no necesita ni expone credenciales de Supabase en el navegador. Cada prueba que se inicia crea una sesión real; si se completan las diez preguntas, también agrega un resultado a la clasificación. Esta herramienta no reemplaza las pantallas finales del juego.
 
 ## Configuración local
 
@@ -77,7 +77,7 @@ Se agregó `supabase/verify_quiz_schema.sql` como verificación de solo lectura 
 
 El 2 de diciembre de 2026 se aplicó la migración en el proyecto Supabase del equipo y el verificador terminó con `Success. No rows returned`. También se comprobó el recorrido local de creación y recuperación de una sesión: `POST /api/games` respondió `201`, `GET /api/games/{gameId}` respondió `200` y el registro quedó persistido en `game_sessions`. Ese smoke test real no cubrió finalización, idempotencia, expiración ni clasificación; las pruebas automatizadas siguientes cubren el ciclo de vida mediante un doble aislado.
 
-`tests/api/game-lifecycle.test.js` añade dos pruebas de recorrido por los Route Handlers con un doble aislado del cliente Supabase. Comprueban creación/recuperación, diez respuestas, resultado final único, reintentos idénticos y expiración; no realizan escrituras remotas. La prueba real contra Supabase sigue limitada a creación y recuperación de sesión.
+`tests/api/game-lifecycle.test.js` usa un doble aislado del cliente Supabase para comprobar creación/recuperación, diez respuestas, resultado final único, reintentos idénticos, expiración, orden y límite de la clasificación, lista vacía y fallos de lectura/escritura. No realiza escrituras remotas. Las comprobaciones contra Supabase real confirmadas hasta ahora son creación/recuperación, una respuesta y consulta de clasificación; no se ha completado una partida real para evitar insertar datos de prueba en el ranking.
 
 ## Verificación
 
@@ -86,7 +86,18 @@ npm test
 npm run build
 ```
 
-En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` completó correctamente. El 2 de diciembre de 2026, `npm test` pasó con 19 pruebas: las dos nuevas pruebas de ciclo de vida y las 17 existentes. La suite no requiere conexión a Supabase; el verificador SQL y el smoke test anterior son las comprobaciones realizadas contra la instancia real.
+En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` completó correctamente. En esta entrega, `npm test` pasó con 21 pruebas y `npm run build` completó correctamente. La suite no requiere conexión a Supabase; el verificador SQL y los smoke tests descritos son las comprobaciones realizadas contra la instancia real.
+
+## Despliegue en Vercel
+
+El repositorio no está enlazado a un proyecto Vercel y no se ha confirmado un despliegue remoto. Para probarlo:
+
+1. Importa el repositorio en Vercel y conserva la detección automática del framework Next.js.
+2. En **Settings → Environment Variables**, agrega `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` para los entornos que vayas a probar (Preview y/o Production). La clave de servicio debe permanecer como variable de servidor: sin prefijo `NEXT_PUBLIC_`, no la guardes en Git ni la compartas en chats.
+3. Despliega y abre la URL asignada. En `/`, crea y recupera una partida, envía respuestas si quieres verificar persistencia y pulsa **Consultar clasificación** para probar `GET /api/leaderboard?limit=5`.
+4. Comprueba los estados HTTP en “Solicitudes realizadas”. Una clasificación vacía con HTTP 200 es válida; un error de almacenamiento debe permanecer visible como error.
+
+La configuración de variables y el despliegue requieren acceso a la cuenta Vercel del equipo. No se declaran como realizados hasta validar el panel en una URL de Preview o Production.
 
 ## Plan de integración y despliegue en cuatro commits
 
@@ -95,6 +106,6 @@ En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` complet
 | 1. `fix(supabase): enforce least-privilege quiz schema` | Restringir permisos y añadir la verificación repetible del esquema; aplicar y verificar en Supabase. | Hecho |
 | 2. `test(backend): cubrir el ciclo de vida de partidas` | Cubrir creación, recuperación, expiración, respuestas repetidas y guardado único del resultado final; corregir cualquier fallo encontrado. | Hecho: 2 pruebas API nuevas; `npm test` pasa 19/19. |
 | 3. `feat(frontend): agregar panel de prueba del backend` | Crear y recuperar partidas, recorrer preguntas y verificar resultado mediante los Route Handlers existentes. | Hecho: en local POST (201), GET (200), respuesta (200) y recuperación del avance (200) confirmados. |
-| 4. `feat(frontend): probar clasificación y preparar Vercel` | Consultar la clasificación desde el panel, pulir estados de despliegue y documentar la prueba en Preview/Production. | Pendiente |
+| 4. `feat(panel): verificar clasificación y preparar Vercel` | Consultar la clasificación desde el panel, probar orden/límite/errores y documentar el despliegue seguro. | Código, pruebas y documentación listos; queda importar/enlazar el proyecto y validar un despliegue desde la cuenta Vercel. |
 
-La verificación del ranking y el despliegue en Vercel siguen pendientes; no se afirmará que un despliegue remoto funciona hasta ejecutar el panel en su URL.
+El orden, límite, lista vacía y errores del ranking están cubiertos por pruebas aisladas. La consulta real a Supabase se comprobó sin resultados de prueba persistidos; el despliegue en Vercel queda pendiente de enlazar el proyecto y configurar las variables desde la cuenta del equipo.

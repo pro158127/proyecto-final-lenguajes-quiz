@@ -39,15 +39,15 @@ El Project incluye campos de selección **Módulo** y **Fase** para filtrar las 
 | Implementar entidad Partida y control de respuesta única | Dominio | Cristian | Estado inicia en cero, secuencia válida y pregunta no se puntúa dos veces. |
 | Implementar cálculo y resumen final | Dominio | Cristian | Aciertos, errores y score derivan de respuestas; casos 0 y 100 correctos. |
 | Aplicar y verificar el esquema Supabase de resultados y sesiones | Persistencia | Daniel | **Hecho (2 dic. 2026):** migración aplicada y `verify_quiz_schema.sql` ejecutado con éxito en el proyecto del equipo. |
-| Verificar repositorio Supabase de partidas | Persistencia | Daniel | Smoke test real de crear/recuperar sesión completado; falta confirmar finalización persistida y errores de almacenamiento contra la instancia. |
-| Verificar clasificación top cinco y desempates en Supabase | Persistencia | Daniel | Orden score desc, creación asc, límite cinco; lista vacía funciona. |
+| Verificar repositorio Supabase de partidas | Persistencia | Daniel | Smoke test real de crear/recuperar sesión y guardar una respuesta completado; falta confirmar una partida final real sin dejar un resultado artificial en el ranking. |
+| Verificar clasificación top cinco y desempates en Supabase | Persistencia | Daniel | Orden score desc, secuencia asc, límite cinco y lista vacía cubiertos por pruebas aisladas; confirmar datos reales cuando el proyecto tenga resultados legítimos. |
 | Implementar Route Handlers Next.js | Integración | Cristian (terminado en PR #16) | Crear/recuperar partida, responder y consultar clasificación cumplen `CONTRATOS_API.md`. |
 | Construir vistas frontend | Interfaz | Jordan | Rutas `/`, `/game/{gameId}`, `/result/{gameId}` y `/leaderboard` implementadas según `FRONTEND_INTERFACES.md`; teclado, ventana estrecha y estados completos. |
 | Conectar frontend con endpoints | Integración | Jordan | Cada control llama la ruta especificada en `FRONTEND_INTERFACES.md`; feedback aparece antes de avanzar y el cliente no calcula puntaje. |
 | Escribir pruebas unitarias U1–U3 | Pruebas | Cristian | Se ejecutan con Node.js sin navegador y cubren acierto, error y duplicado. |
 | Registrar y liderar ejecución de P1–P7 | Pruebas | Daniel; Jordan apoya las verificaciones de interfaz | Cada escenario indica datos, resultado esperado y resultado observado. |
 | Verificar fallos Supabase y preservación de historial | Pruebas | Daniel | Casos de lectura/escritura fallidos no muestran éxito ni borran datos. |
-| Configurar variables y desplegar en Vercel | Despliegue | Daniel | Preview/producción disponible con secretos solo en entorno seguro. |
+| Configurar variables y desplegar en Vercel | Despliegue | Daniel | Pendiente de importar/enlazar el repositorio a la cuenta del equipo, configurar variables secretas y validar el panel en Preview/Production. |
 | Completar README y ZIP de entrega | Entrega | Todo el equipo; Jordan integra | Incluye integrantes/aportes, tema, setup, pruebas, datos, paradigma y ZIP sin dependencias. |
 | Preparar demostración y explicación individual | Entrega | Todo el equipo | Demo cubre partida, dato inválido, persistencia, tests y una decisión por integrante. |
 
@@ -56,9 +56,9 @@ El Project incluye campos de selección **Módulo** y **Fase** para filtrar las 
 | Commit | Entrega | Evidencia de cierre |
 |---|---|---|
 | 1. `fix(supabase): enforce least-privilege quiz schema` | Permisos mínimos para `service_role` y verificador SQL de tablas, RLS, restricciones e `apply_game_answer`. | Aplicado y verificado en Supabase; smoke test local de crear y recuperar una sesión. |
-| 2. `test(backend): cubrir el ciclo de vida de partidas` | Pruebas de creación, recuperación, expiración, respuestas idempotentes y resultado final único; corregir defectos encontrados. | **Hecho:** dos pruebas API con doble aislado de Supabase; suite completa pasa 19/19. |
+| 2. `test(backend): cubrir el ciclo de vida de partidas` | Pruebas de creación, recuperación, expiración, respuestas idempotentes y resultado final único; corregir defectos encontrados. | **Hecho:** pruebas API con doble aislado de Supabase; suite completa pasó 19/19 en esa entrega. |
 | 3. `feat(frontend): agregar panel de prueba del backend` | Panel temporal para crear/recuperar una partida, responder y comprobar el resultado con los Route Handlers. | **Hecho:** flujo local POST (201), GET (200), respuesta (200) y recuperación del avance (200); Vercel pendiente. |
-| 4. `feat(frontend): probar clasificación y preparar Vercel` | Añadir consulta de clasificación, pulir estados y documentar la comprobación en Preview/Production. | Ranking y recorrido verificados en Vercel con variables seguras; evidencia registrada. |
+| 4. `feat(panel): verificar clasificación y preparar Vercel` | Añadir consulta de clasificación; probar orden, límite, lista vacía y errores; documentar despliegue seguro. | Código y pruebas locales listos; la validación en Vercel requiere importar/enlazar el proyecto y configurar variables desde la cuenta del equipo. |
 
 ## Commits
 

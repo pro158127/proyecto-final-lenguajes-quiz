@@ -19,13 +19,13 @@ El banco fuente contiene 37 preguntas en `src/data/regionalismos_colombia.json`.
 3. Aplica el esquema de `supabase/migrations/20261121000000_quiz_schema.sql` en el proyecto Supabase.
 4. Ejecuta `npm run dev` y abre `http://localhost:3000`.
 
-La portada actual (`/`) es un panel temporal de prueba: crea/recupera una partida y permite recorrer sus preguntas usando los endpoints del backend. No es todavía la interfaz final del quiz. La API y sus contratos están descritos en [CONTRATOS_API.md](docs/CONTRATOS_API.md).
+La portada actual (`/`) es un panel temporal de prueba: crea/recupera una partida, permite recorrer sus preguntas y consultar la clasificación usando los endpoints del backend. No es todavía la interfaz final del quiz. La API y sus contratos están descritos en [CONTRATOS_API.md](docs/CONTRATOS_API.md).
 
 ## Pruebas
 
-Ejecuta `npm test`. Las pruebas unitarias U1–U3, las validaciones de alias y selección, y las pruebas de ciclo de vida de la API se ejecutan con el test runner integrado de Node.js, sin navegador ni conexión a Supabase. Las pruebas API usan un doble aislado de Supabase; no escriben datos en el proyecto remoto.
+Ejecuta `npm test`. Las pruebas unitarias U1–U3, las validaciones de alias y selección, y las pruebas de ciclo de vida/clasificación de la API se ejecutan con el test runner integrado de Node.js, sin navegador ni conexión a Supabase. Las pruebas API usan un doble aislado de Supabase; no escriben datos en el proyecto remoto.
 
-Los escenarios manuales P1–P7 deben registrarse en la tabla de pruebas del roadmap/README cuando la interfaz esté integrada. Aún no se han ejecutado.
+El panel temporal permite smoke tests locales o de Preview, pero no sustituye la interfaz final ni los escenarios manuales P1–P7. El proyecto aún no está enlazado a Vercel; consulta [la guía de backend](docs/README_BACKEND.md#despliegue-en-vercel) para completar la configuración segura y el despliegue.
 
 ## Equipo
 

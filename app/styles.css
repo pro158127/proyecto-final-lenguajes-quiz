@@ -54,6 +54,14 @@ legend { margin-bottom: .7rem; font-size: 1.1rem; font-weight: 700; line-height:
 .result-card { background: #edf2ff; }
 .result-card h3 { margin-bottom: .5rem; }
 .result-card .secondary-button { margin-top: .35rem; }
+.leaderboard-check { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #dfe5ee; }
+.leaderboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.leaderboard-heading h3 { margin-bottom: .25rem; font-size: 1rem; }
+.leaderboard-heading .hint { margin: 0; }
+.leaderboard-results { display: grid; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.leaderboard-results li { display: flex; align-items: center; gap: .75rem; padding: .7rem; border-radius: 8px; background: #f6f8fc; }
+.leaderboard-rank { min-width: 2rem; color: #3457a4; font-weight: 800; }
+.leaderboard-results li > span:last-child { margin-left: auto; color: #58677f; font-size: .9rem; }
 .request-log { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #dfe5ee; }
 .request-log h3 { margin-bottom: .75rem; font-size: 1rem; }
 .request-log ol { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
@@ -66,6 +74,8 @@ legend { margin-bottom: .7rem; font-size: 1.1rem; font-weight: 700; line-height:
 @media (max-width: 620px) {
   .shell { padding: 2rem 16px; }
   .panel-heading, .session-summary { align-items: flex-start; flex-direction: column; }
+  .leaderboard-heading { align-items: flex-start; flex-direction: column; }
+  .leaderboard-heading button { width: 100%; }
   .start-controls { align-items: stretch; flex-direction: column; }
   .start-controls button { width: 100%; }
   .request-log li { align-items: flex-start; }

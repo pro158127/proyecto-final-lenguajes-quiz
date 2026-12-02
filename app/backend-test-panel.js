@@ -21,6 +21,7 @@ export default function BackendTestPanel() {
   const [busy, setBusy] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
+  const [leaderboard, setLeaderboard] = useState(null);
   const [requests, setRequests] = useState([]);
 
   function recordRequest(endpoint, status, ok) {
@@ -151,6 +152,27 @@ export default function BackendTestPanel() {
     }
   }
 
+  async function loadLeaderboard() {
+    setBusy(true);
+    setErrorMessage('');
+    setStatusMessage('');
+    setLeaderboard(null);
+
+    try {
+      const payload = await requestApi(
+        'GET /api/leaderboard?limit=5',
+        '/api/leaderboard?limit=5',
+      );
+      if (!Array.isArray(payload.items)) throw new Error('La API no devolvió una lista de resultados válida.');
+      setLeaderboard(payload.items);
+      setStatusMessage('Clasificación consultada correctamente desde el backend.');
+    } catch (error) {
+      setErrorMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function continueGame() {
     setGame((current) => ({
       ...current,
@@ -270,6 +292,33 @@ export default function BackendTestPanel() {
           )}
         </section>
       )}
+
+      <section className="leaderboard-check" aria-labelledby="leaderboard-check-heading">
+        <div className="leaderboard-heading">
+          <div>
+            <h3 id="leaderboard-check-heading">Prueba de clasificación</h3>
+            <p className="hint">Consulta los cinco mejores resultados guardados.</p>
+          </div>
+          <button type="button" className="secondary-button" onClick={loadLeaderboard} disabled={busy}>
+            {busy ? 'Consultando…' : 'Consultar clasificación'}
+          </button>
+        </div>
+        {leaderboard !== null && (
+          leaderboard.length === 0 ? (
+            <p className="hint" role="status">La API respondió correctamente; aún no hay resultados guardados.</p>
+          ) : (
+            <ol className="leaderboard-results" aria-live="polite">
+              {leaderboard.map((item) => (
+                <li key={`${item.rank}-${item.alias}`}>
+                  <span className="leaderboard-rank">#{item.rank}</span>
+                  <strong>{item.alias}</strong>
+                  <span>{item.correctCount}/10 · {item.score}/100 puntos</span>
+                </li>
+              ))}
+            </ol>
+          )
+        )}
+      </section>
 
       <section className="request-log" aria-labelledby="request-log-heading">
         <h3 id="request-log-heading">Solicitudes realizadas</h3>

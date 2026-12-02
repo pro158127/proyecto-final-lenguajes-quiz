@@ -5,12 +5,14 @@ import { gameQuestions } from '../../src/server/question-data.js';
 import { GET as getGame } from '../../app/api/games/[gameId]/route.js';
 import { POST as createGame } from '../../app/api/games/route.js';
 import { POST as submitAnswer } from '../../app/api/games/[gameId]/answers/route.js';
+import { GET as getLeaderboard } from '../../app/api/leaderboard/route.js';
 
 process.env.SUPABASE_URL = 'https://test-project.supabase.co';
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
 
 const sessions = new Map();
 const results = new Map();
+const tableFailures = new Map();
 let rpcCalls = 0;
 let sequence = 0;
 let client;
@@ -19,10 +21,14 @@ let originalRpc;
 
 function tableQuery(table) {
   const filters = [];
+  const orderings = [];
   let maximumRows;
   const query = {
     insert(values) {
       if (table !== 'game_sessions') throw new Error(`Unexpected insert into ${table}`);
+      if (tableFailures.has(table)) {
+        return Promise.resolve({ error: new Error(tableFailures.get(table)) });
+      }
       sessions.set(values.id, structuredClone(values));
       return Promise.resolve({ error: null });
     },
@@ -34,9 +40,13 @@ function tableQuery(table) {
       return this;
     },
     maybeSingle() {
+      if (tableFailures.has(table)) {
+        return Promise.resolve({ data: null, error: new Error(tableFailures.get(table)) });
+      }
       return Promise.resolve({ data: selectRows(table, filters)[0] ?? null, error: null });
     },
-    order() {
+    order(column, { ascending = true } = {}) {
+      orderings.push({ column, ascending });
       return this;
     },
     limit(limit) {
@@ -44,7 +54,17 @@ function tableQuery(table) {
       return this;
     },
     then(resolve, reject) {
+      if (tableFailures.has(table)) {
+        return Promise.resolve({ data: null, error: new Error(tableFailures.get(table)) }).then(resolve, reject);
+      }
       const rows = selectRows(table, filters);
+      rows.sort((left, right) => {
+        for (const { column, ascending } of orderings) {
+          const compared = left[column] < right[column] ? -1 : left[column] > right[column] ? 1 : 0;
+          if (compared !== 0) return ascending ? compared : -compared;
+        }
+        return 0;
+      });
       return Promise.resolve({
         data: rows.slice(0, maximumRows ?? rows.length),
         error: null,
@@ -134,6 +154,7 @@ before(() => {
 beforeEach(() => {
   sessions.clear();
   results.clear();
+  tableFailures.clear();
   rpcCalls = 0;
   sequence = 0;
 });
@@ -230,4 +251,60 @@ test('una sesión expirada no se recupera ni acepta respuestas', async () => {
   assert.equal(answerResponse.status, 410);
   assert.equal((await answerResponse.json()).error.code, 'GAME_EXPIRED');
   assert.equal(rpcCalls, 0);
+});
+
+test('la clasificación devuelve los cinco mejores, desempata por secuencia y admite lista vacía', async () => {
+  const fixtures = [
+    { game_id: 'game-100', alias: 'Puntaje máximo', correct_count: 10, score: 100, created_at: '2026-12-01T10:00:00Z', sequence: 10 },
+    { game_id: 'game-90-b', alias: 'Empate posterior', correct_count: 9, score: 90, created_at: '2026-12-01T09:00:00Z', sequence: 7 },
+    { game_id: 'game-90-a', alias: 'Empate anterior', correct_count: 9, score: 90, created_at: '2026-12-01T11:00:00Z', sequence: 3 },
+    { game_id: 'game-80-b', alias: 'Ochenta posterior', correct_count: 8, score: 80, created_at: '2026-12-01T08:00:00Z', sequence: 9 },
+    { game_id: 'game-80-a', alias: 'Ochenta anterior', correct_count: 8, score: 80, created_at: '2026-12-01T12:00:00Z', sequence: 2 },
+    { game_id: 'game-70', alias: 'Sexto lugar', correct_count: 7, score: 70, created_at: '2026-12-01T07:00:00Z', sequence: 1 },
+  ];
+  fixtures.forEach((result) => results.set(result.game_id, result));
+
+  const response = await getLeaderboard(new Request('http://localhost/api/leaderboard?limit=5'));
+  assert.equal(response.status, 200);
+  const leaderboard = await response.json();
+  assert.deepEqual(leaderboard.items.map((item) => item.alias), [
+    'Puntaje máximo',
+    'Empate anterior',
+    'Empate posterior',
+    'Ochenta anterior',
+    'Ochenta posterior',
+  ]);
+  assert.deepEqual(leaderboard.items.map((item) => item.rank), [1, 2, 3, 4, 5]);
+
+  results.clear();
+  const emptyResponse = await getLeaderboard(new Request('http://localhost/api/leaderboard?limit=5'));
+  assert.equal(emptyResponse.status, 200);
+  assert.deepEqual(await emptyResponse.json(), { items: [] });
+});
+
+test('los fallos de lectura y escritura no se presentan como éxitos', async () => {
+  const loggedErrors = [];
+  const originalConsoleError = console.error;
+  console.error = (...args) => loggedErrors.push(args);
+
+  let leaderboardResponse;
+  let createResponse;
+  try {
+    tableFailures.set('game_results', 'database read failure');
+    leaderboardResponse = await getLeaderboard(new Request('http://localhost/api/leaderboard?limit=5'));
+
+    tableFailures.clear();
+    tableFailures.set('game_sessions', 'database write failure');
+    createResponse = await createGame(jsonRequest('http://localhost/api/games', { alias: 'Fallo DB' }));
+  } finally {
+    console.error = originalConsoleError;
+  }
+
+  for (const response of [leaderboardResponse, createResponse]) {
+    assert.equal(response.status, 503);
+    const body = await response.json();
+    assert.equal(body.error.code, 'STORAGE_UNAVAILABLE');
+    assert.doesNotMatch(body.error.message, /database .* failure/i);
+  }
+  assert.equal(loggedErrors.length, 2);
 });
