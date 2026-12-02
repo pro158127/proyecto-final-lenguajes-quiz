@@ -27,6 +27,11 @@ create index if not exists game_results_leaderboard_idx
 alter table public.game_sessions enable row level security;
 alter table public.game_results enable row level security;
 
+revoke all on table public.game_sessions, public.game_results
+  from public, anon, authenticated;
+grant select, insert on table public.game_sessions to service_role;
+grant select on table public.game_results to service_role;
+
 create or replace function public.apply_game_answer(
   p_game_id uuid,
   p_expected_position integer,
