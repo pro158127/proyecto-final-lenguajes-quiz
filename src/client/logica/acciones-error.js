@@ -12,6 +12,8 @@ const ACCIONES = Object.freeze({
   QUESTION_OUT_OF_ORDER: 'recuperar-partida',
   QUESTION_ALREADY_ANSWERED: 'recuperar-partida',
   GAME_ALREADY_COMPLETED: 'ver-resultado',
+  // Repetir una petición mal formada (por ejemplo /game/abc) vuelve a fallar igual.
+  INVALID_REQUEST: 'volver-inicio',
   GAME_NOT_FOUND: 'volver-inicio',
   GAME_EXPIRED: 'volver-inicio',
 });

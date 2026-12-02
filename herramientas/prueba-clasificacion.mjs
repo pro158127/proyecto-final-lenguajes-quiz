@@ -2,10 +2,11 @@
  * Prueba P5: juega por HTTP seis partidas con puntajes 50, 90, 90, 20, 80 y 100 (en ese
  * orden) e imprime la clasificación.
  *
- * Uso: node herramientas/prueba-clasificacion.mjs <URL base de la API>
- *      node herramientas/prueba-clasificacion.mjs http://localhost:4000/api
+ * Uso: node herramientas/prueba-clasificacion.mjs <URL base de la API> [--permitir-remoto]
+ * Sin argumentos muestra la ayuda. Contra algo que no sea localhost exige --permitir-remoto.
  *
- * ATENCIÓN: ESCRIBE DATOS REALES en el servidor que se le indique.
+ * ATENCIÓN: ESCRIBE DATOS REALES en el servidor que se le indique. Ser localhost no basta:
+ * npm run dev con las claves en .env.local escribe en el Supabase real.
  *
  * Las respuestas correctas se aprenden solo de la retroalimentación del servidor. Para ello:
  *   1. Una partida de aprendizaje contesta 9 preguntas y se deja sin terminar (no se registra).
@@ -24,12 +25,36 @@ const PARTIDAS_P5 = [
 const TOP_ESPERADO = ['P5-6 100', 'P5-2 90 primera', 'P5-3 90 segunda', 'P5-5 80', 'P5-1 50'];
 const OPCIONES = ['A', 'B', 'C', 'D'];
 
-const argumento = process.argv[2];
-if (!argumento || !URL.canParse(argumento)) {
-  console.error('Falta la URL base de la API. Ejemplo: http://localhost:4000/api');
+const HOSTS_LOCALES = ['localhost', '127.0.0.1', '[::1]'];
+const PERMISO_REMOTO = '--permitir-remoto';
+const USO = `Uso: node herramientas/prueba-clasificacion.mjs <URL base de la API> [${PERMISO_REMOTO}]
+
+  Servidor falso:  node herramientas/prueba-clasificacion.mjs http://localhost:4000/api
+  La aplicación:   node herramientas/prueba-clasificacion.mjs http://localhost:3000/api
+
+Juega la prueba P5 y GUARDA 7 resultados en el servidor indicado.
+Una URL que no sea localhost solo se acepta con ${PERMISO_REMOTO}.
+Cuidado: localhost:3000 escribe en el Supabase real si .env.local tiene las claves.`;
+
+function salirConUso(motivo) {
+  console.error(motivo ? `${motivo}\n\n${USO}` : USO);
   process.exit(1);
 }
-const urlBase = argumento.replace(/\/+$/, '');
+
+const argumentos = process.argv.slice(2);
+if (argumentos.length === 0) salirConUso();
+
+const opciones = argumentos.filter((texto) => texto.startsWith('--'));
+const direcciones = argumentos.filter((texto) => !texto.startsWith('--'));
+if (opciones.some((opcion) => opcion !== PERMISO_REMOTO)) salirConUso('Opción desconocida.');
+if (direcciones.length !== 1 || !URL.canParse(direcciones[0])) salirConUso('Indica una sola URL base válida.');
+
+const direccion = new URL(direcciones[0]);
+if (!['http:', 'https:'].includes(direccion.protocol)) salirConUso('La URL debe empezar por http:// o https://.');
+if (!HOSTS_LOCALES.includes(direccion.hostname) && !opciones.includes(PERMISO_REMOTO)) {
+  salirConUso(`"${direccion.hostname}" no es localhost: no se ejecuta sin ${PERMISO_REMOTO}.`);
+}
+const urlBase = direccion.href.replace(/\/+$/, '');
 const correctas = new Map(); // idPregunta -> opción correcta, según el servidor.
 
 async function pedir(ruta, cuerpo) {

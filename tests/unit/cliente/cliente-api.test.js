@@ -96,7 +96,7 @@ test('el cliente entiende la respuesta del Route Handler real ante un alias inv�
 test('cada código de error tiene la acción que indica el contrato', () => {
   const esperadas = {
     INVALID_ALIAS: 'corregir-alias',
-    INVALID_REQUEST: 'reintentar',
+    INVALID_REQUEST: 'volver-inicio',
     INVALID_ANSWER: 'recuperar-partida',
     INVALID_LIMIT: 'reintentar',
     QUESTION_OUT_OF_ORDER: 'recuperar-partida',
