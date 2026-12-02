@@ -1,0 +1,12 @@
+.barra {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radio-pildora);
+  background: var(--color-borde);
+}
+
+.relleno {
+  height: 100%;
+  border-radius: var(--radio-pildora);
+  background: var(--color-azul);
+}

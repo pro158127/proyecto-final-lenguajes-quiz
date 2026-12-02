@@ -14,8 +14,11 @@ export const textos = Object.freeze({
     creando: 'Creando partida…',
   }),
   partida: Object.freeze({
-    creada: 'Partida creada',
-    enConstruccion: 'La pantalla de preguntas está en construcción.',
+    cargando: 'Cargando la pregunta…',
+    noDisponible: 'No pudimos abrir la partida',
+    terminada: 'Esta partida ya terminó',
+    leyendaOpciones: 'Opciones de respuesta',
+    avance: (posicion, total) => `Pregunta ${posicion} de ${total}`,
   }),
   comunes: Object.freeze({
     reintentar: 'Reintentar',

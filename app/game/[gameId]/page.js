@@ -1,13 +1,7 @@
-import Boton from '../../../components/Boton.js';
-import { textos } from '../../../src/client/textos.js';
+import PantallaPartida from '../../../components/PantallaPartida.js';
 
-// Pantalla provisional: la pregunta y las opciones llegan en el siguiente incremento.
-export default function PaginaPartida() {
-  return (
-    <main className="contenedor">
-      <h1>{textos.partida.creada}</h1>
-      <p>{textos.partida.enConstruccion}</p>
-      <Boton variante="secundario" href="/">{textos.comunes.volverInicio}</Boton>
-    </main>
-  );
+export default async function PaginaPartida({ params }) {
+  const { gameId } = await params;
+  // La clave reinicia el estado de la pantalla al cambiar de partida.
+  return <PantallaPartida key={gameId} idPartida={gameId} />;
 }
