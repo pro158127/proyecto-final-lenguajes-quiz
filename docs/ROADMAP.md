@@ -38,7 +38,7 @@ El Project incluye campos de selección **Módulo** y **Fase** para filtrar las 
 | Implementar entidad Pregunta | Dominio | Cristian | Opción se evalúa correctamente y estructura del banco queda validada. |
 | Implementar entidad Partida y control de respuesta única | Dominio | Cristian | Estado inicia en cero, secuencia válida y pregunta no se puntúa dos veces. |
 | Implementar cálculo y resumen final | Dominio | Cristian | Aciertos, errores y score derivan de respuestas; casos 0 y 100 correctos. |
-| Aplicar y verificar el esquema Supabase de resultados y sesiones | Persistencia | Daniel | Esquema, validaciones, clave de idempotencia y acceso documentados. |
+| Aplicar y verificar el esquema Supabase de resultados y sesiones | Persistencia | Daniel | **Hecho (2 dic. 2026):** migración aplicada y `verify_quiz_schema.sql` ejecutado con éxito en el proyecto del equipo. |
 | Verificar repositorio Supabase de partidas | Persistencia | Daniel | Insertar una finalización y manejar errores sin ocultar fallo. |
 | Verificar clasificación top cinco y desempates en Supabase | Persistencia | Daniel | Orden score desc, creación asc, límite cinco; lista vacía funciona. |
 | Implementar Route Handlers Next.js | Integración | Cristian (terminado en PR #16) | Crear/recuperar partida, responder y consultar clasificación cumplen `CONTRATOS_API.md`. |
@@ -50,6 +50,15 @@ El Project incluye campos de selección **Módulo** y **Fase** para filtrar las 
 | Configurar variables y desplegar en Vercel | Despliegue | Daniel | Preview/producción disponible con secretos solo en entorno seguro. |
 | Completar README y ZIP de entrega | Entrega | Todo el equipo; Jordan integra | Incluye integrantes/aportes, tema, setup, pruebas, datos, paradigma y ZIP sin dependencias. |
 | Preparar demostración y explicación individual | Entrega | Todo el equipo | Demo cubre partida, dato inválido, persistencia, tests y una decisión por integrante. |
+
+## Cierre backend: próximos cuatro commits
+
+| Commit | Entrega | Evidencia de cierre |
+|---|---|---|
+| 1. `fix(supabase): enforce least-privilege quiz schema` | Permisos mínimos para `service_role` y verificador SQL de tablas, RLS, restricciones e `apply_game_answer`. | Aplicado y verificado en Supabase; smoke test local de crear y recuperar una sesión. |
+| 2. `test(backend): cover persistent game lifecycle` | Pruebas de creación, recuperación, expiración, respuestas idempotentes y resultado final único; corregir defectos encontrados. | Pruebas automatizadas reproducibles y resultados documentados. |
+| 3. `test(backend): verify leaderboard and storage failures` | Pruebas del top cinco, desempates, lista vacía, validación de límite y errores de almacenamiento. | Orden y fallos verificados sin éxito falso ni pérdida de datos. |
+| 4. `test(backend): complete API acceptance checks` | Ejecutar el recorrido completo por los endpoints y documentar las verificaciones backend restantes y configuración de despliegue. | Suite y build pasan; evidencia de aceptación registrada. |
 
 ## Commits
 

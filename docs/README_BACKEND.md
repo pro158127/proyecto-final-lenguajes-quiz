@@ -67,11 +67,11 @@ Se añadieron pruebas unitarias en `tests/unit/supabase-config.test.js` para la 
 
 ## Segunda entrega backend: esquema y permisos
 
-La migración `supabase/migrations/20261121000000_quiz_schema.sql` define las tablas de sesiones y resultados, restricciones de puntaje y alias, el índice de clasificación y la función transaccional `apply_game_answer`. Activa RLS en ambas tablas y restringe la ejecución de esa función a `service_role`; las llamadas privilegiadas se realizan únicamente desde el backend.
+La migración `supabase/migrations/20261121000000_quiz_schema.sql` define las tablas de sesiones y resultados, restricciones de puntaje y alias, el índice de clasificación y la función transaccional `apply_game_answer`. Activa RLS en ambas tablas, revoca el acceso directo de `public`, `anon` y `authenticated`, concede a `service_role` solo los permisos requeridos y restringe la ejecución de la función al backend.
 
 Se agregó `supabase/verify_quiz_schema.sql` como verificación de solo lectura para ejecutar después de aplicar la migración. Comprueba las tablas y columnas requeridas, RLS y ausencia de políticas o permisos directos para `public`, `anon` o `authenticated`, los permisos mínimos de `service_role`, unicidad de `game_results.game_id`, índice de clasificación y configuración/permisos de la función. Si una condición no se cumple, la verificación termina con una excepción descriptiva.
 
-Esta entrega prepara una comprobación repetible, pero no aplica ni certifica el esquema de una instancia remota: para eso hay que ejecutar la migración y el verificador con acceso al proyecto Supabase del equipo.
+El 2 de diciembre de 2026 se aplicó la migración en el proyecto Supabase del equipo y el verificador terminó con `Success. No rows returned`. También se comprobó el recorrido local de creación y recuperación de una sesión: `POST /api/games` respondió `201`, `GET /api/games/{gameId}` respondió `200` y el registro quedó persistido en `game_sessions`. Esto no cubre todavía la finalización/idempotencia, expiración ni la clasificación.
 
 ## Verificación
 
@@ -82,11 +82,13 @@ npm run build
 
 En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` completó correctamente. Esto verifica el código y la compilación, pero no sustituye la comprobación de conexión contra el proyecto Supabase real.
 
-## Siguientes entregas planificadas
+## Plan de cierre del backend en cuatro commits
 
-1. Comprobar persistencia, recuperación y expiración de sesiones.
-2. Verificar respuestas idempotentes y guardado único del resultado final.
-3. Comprobar la clasificación: top cinco, desempates, lista vacía y fallos de lectura.
-4. Ejecutar y registrar las pruebas de aceptación P1–P7 y preparar la configuración de despliegue.
+| Commit | Alcance | Estado |
+|---|---|---|
+| 1. `fix(supabase): enforce least-privilege quiz schema` | Restringir permisos y añadir la verificación repetible del esquema; aplicar y verificar en Supabase. | Hecho |
+| 2. `test(backend): cover persistent game lifecycle` | Cubrir creación, recuperación, expiración, respuestas repetidas y guardado único del resultado final; corregir cualquier fallo encontrado. | Pendiente |
+| 3. `test(backend): verify leaderboard and storage failures` | Cubrir top cinco, desempates, ranking vacío, límites y errores de persistencia/lectura sin respuestas exitosas falsas. | Pendiente |
+| 4. `test(backend): complete API acceptance checks` | Ejecutar el flujo completo de API y documentar evidencia de los escenarios backend y configuración de despliegue. | Pendiente |
 
-La comprobación remota del esquema también queda pendiente hasta ejecutar ambos archivos SQL en el proyecto Supabase del equipo. Las entregas siguientes describen trabajo pendiente y no implican que la base de datos real ya haya sido configurada o probada.
+El recorrido local confirmado hasta ahora solo crea y recupera una sesión. Los commits pendientes completarán las pruebas de ciclo de vida, clasificación y aceptación; no se marcarán como terminados antes de verificar sus resultados.

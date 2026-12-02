@@ -91,7 +91,7 @@ Tablas sugeridas `game_sessions` y `game_results`. `game_sessions` conserva el p
 | `created_at` | timestamp con zona horaria | Generado por la base de datos |
 | `game_id` | UUID | Clave única de la sesión de juego para impedir doble inserción por reintento |
 
-Consulta de clasificación: ordenar por `score DESC`, luego por `sequence ASC` (consecutivo generado al insertar) y limitar a cinco. Esto conserva exactamente el orden de registro incluso si dos marcas de tiempo coinciden. El diseño de acceso (RLS/políticas) y claves se configura antes de conectar la aplicación. Nunca incluir una clave `service_role` en `public/`.
+Consulta de clasificación: ordenar por `score DESC`, luego por `sequence ASC` (consecutivo generado al insertar) y limitar a cinco. Esto conserva exactamente el orden de registro incluso si dos marcas de tiempo coinciden. RLS está habilitado en las dos tablas, sin políticas para `public`, `anon` ni `authenticated`. La migración revoca sus permisos directos y concede a `service_role` únicamente las operaciones requeridas por el backend. El esquema remoto se aplicó y verificó el 2 de diciembre de 2026 con `supabase/verify_quiz_schema.sql`. Nunca incluir una clave privilegiada en `public/`.
 
 ## Configuración
 
@@ -109,6 +109,5 @@ Consulta de clasificación: ordenar por `score DESC`, luego por `sequence ASC` (
 
 - Nombre visual definitivo de la trivia.
 - Identificadores GitHub de integrantes para responsables formales.
-- Configurar credenciales Supabase y aplicar la migración en el proyecto del equipo.
 - Configurar Vercel para el repositorio y añadir variables de entorno.
 - Confirmar la política automática para limpiar sesiones expiradas.
