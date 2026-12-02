@@ -19,6 +19,18 @@ export const textos = Object.freeze({
     terminada: 'Esta partida ya terminó',
     leyendaOpciones: 'Opciones de respuesta',
     avance: (posicion, total) => `Pregunta ${posicion} de ${total}`,
+    confirmar: 'Confirmar',
+    enviando: 'Enviando…',
+    siguiente: 'Siguiente pregunta',
+    verResultado: 'Ver resultado',
+    actualizar: 'Actualizar partida',
+    sinSeleccion: 'Selecciona una opción antes de confirmar.',
+    acierto: 'Correcto. ¡Eso sí es saber! +10 puntos.',
+    fallo: (idCorrecta) => `Incorrecto. La respuesta correcta era la ${idCorrecta}. ¡No te achicopales!`,
+    marcas: Object.freeze({
+      correcta: '(respuesta correcta)',
+      incorrecta: '(tu respuesta, incorrecta)',
+    }),
   }),
   comunes: Object.freeze({
     reintentar: 'Reintentar',

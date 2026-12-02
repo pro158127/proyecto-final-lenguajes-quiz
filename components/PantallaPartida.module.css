@@ -60,3 +60,40 @@
 .opciones legend {
   position: absolute;
 }
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.acierto,
+.error {
+  padding: 0.8125rem 1rem;
+  border: 1.5px solid;
+  border-radius: var(--radio-medio);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.acierto {
+  background: var(--color-acierto-suave);
+  color: var(--color-acierto-texto);
+}
+
+.error {
+  background: var(--color-error-suave);
+  color: var(--color-error-texto);
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--espacio-1);
+}
+
+@media (max-width: 600px) {
+  .acciones > * {
+    width: 100%;
+  }
+}
