@@ -39,6 +39,10 @@ Los contratos completos de request, response y errores están en [CONTRATOS_API.
 
 Las respuestas son JSON y llevan `Cache-Control: no-store`. Los fallos de almacenamiento se informan como errores; no se convierten en resultados exitosos ni en una clasificación vacía.
 
+## Panel provisional de prueba
+
+La portada `/` sirve temporalmente para comprobar el backend desplegado: crea una partida, la recupera, permite enviar las diez respuestas y consultar el resultado guardado. Usa `fetch` al mismo origen y no necesita ni expone credenciales de Supabase en el navegador. Cada prueba que se inicia crea una sesión real; si se completan las diez preguntas, también agrega un resultado a la clasificación. Esta herramienta no reemplaza las pantallas finales del juego.
+
 ## Configuración local
 
 Requisitos: Node.js 20.9 o superior y un proyecto Supabase.
@@ -84,13 +88,13 @@ npm run build
 
 En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` completó correctamente. El 2 de diciembre de 2026, `npm test` pasó con 19 pruebas: las dos nuevas pruebas de ciclo de vida y las 17 existentes. La suite no requiere conexión a Supabase; el verificador SQL y el smoke test anterior son las comprobaciones realizadas contra la instancia real.
 
-## Plan de cierre del backend en cuatro commits
+## Plan de integración y despliegue en cuatro commits
 
 | Commit | Alcance | Estado |
 |---|---|---|
 | 1. `fix(supabase): enforce least-privilege quiz schema` | Restringir permisos y añadir la verificación repetible del esquema; aplicar y verificar en Supabase. | Hecho |
 | 2. `test(backend): cubrir el ciclo de vida de partidas` | Cubrir creación, recuperación, expiración, respuestas repetidas y guardado único del resultado final; corregir cualquier fallo encontrado. | Hecho: 2 pruebas API nuevas; `npm test` pasa 19/19. |
-| 3. `test(backend): verificar clasificación y fallos de almacenamiento` | Cubrir top cinco, desempates, ranking vacío, límites y errores de persistencia/lectura sin respuestas exitosas falsas. | Pendiente |
-| 4. `test(backend): completar aceptación de la API` | Ejecutar el flujo completo de API y documentar evidencia de los escenarios backend y configuración de despliegue. | Pendiente |
+| 3. `feat(frontend): agregar panel de prueba del backend` | Crear y recuperar partidas, recorrer preguntas y verificar resultado mediante los Route Handlers existentes. | Hecho: en local POST (201), GET (200), respuesta (200) y recuperación del avance (200) confirmados. |
+| 4. `feat(frontend): probar clasificación y preparar Vercel` | Consultar la clasificación desde el panel, pulir estados de despliegue y documentar la prueba en Preview/Production. | Pendiente |
 
-El smoke test local confirmado contra Supabase crea y recupera una sesión. Las pruebas automatizadas simulan la persistencia para cubrir el ciclo completo sin escribir datos remotos. Los commits pendientes cubrirán la clasificación y la aceptación restante.
+La verificación del ranking y el despliegue en Vercel siguen pendientes; no se afirmará que un despliegue remoto funciona hasta ejecutar el panel en su URL.

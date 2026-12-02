@@ -51,14 +51,14 @@ El Project incluye campos de selección **Módulo** y **Fase** para filtrar las 
 | Completar README y ZIP de entrega | Entrega | Todo el equipo; Jordan integra | Incluye integrantes/aportes, tema, setup, pruebas, datos, paradigma y ZIP sin dependencias. |
 | Preparar demostración y explicación individual | Entrega | Todo el equipo | Demo cubre partida, dato inválido, persistencia, tests y una decisión por integrante. |
 
-## Cierre backend: próximos cuatro commits
+## Integración backend y Vercel: cuatro commits
 
 | Commit | Entrega | Evidencia de cierre |
 |---|---|---|
 | 1. `fix(supabase): enforce least-privilege quiz schema` | Permisos mínimos para `service_role` y verificador SQL de tablas, RLS, restricciones e `apply_game_answer`. | Aplicado y verificado en Supabase; smoke test local de crear y recuperar una sesión. |
 | 2. `test(backend): cubrir el ciclo de vida de partidas` | Pruebas de creación, recuperación, expiración, respuestas idempotentes y resultado final único; corregir defectos encontrados. | **Hecho:** dos pruebas API con doble aislado de Supabase; suite completa pasa 19/19. |
-| 3. `test(backend): verificar clasificación y fallos de almacenamiento` | Pruebas del top cinco, desempates, lista vacía, validación de límite y errores de almacenamiento. | Orden y fallos verificados sin éxito falso ni pérdida de datos. |
-| 4. `test(backend): completar aceptación de la API` | Ejecutar el recorrido completo por los endpoints y documentar las verificaciones backend restantes y configuración de despliegue. | Suite y build pasan; evidencia de aceptación registrada. |
+| 3. `feat(frontend): agregar panel de prueba del backend` | Panel temporal para crear/recuperar una partida, responder y comprobar el resultado con los Route Handlers. | **Hecho:** flujo local POST (201), GET (200), respuesta (200) y recuperación del avance (200); Vercel pendiente. |
+| 4. `feat(frontend): probar clasificación y preparar Vercel` | Añadir consulta de clasificación, pulir estados y documentar la comprobación en Preview/Production. | Ranking y recorrido verificados en Vercel con variables seguras; evidencia registrada. |
 
 ## Commits
 

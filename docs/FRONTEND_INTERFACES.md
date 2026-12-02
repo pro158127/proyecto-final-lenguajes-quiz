@@ -109,7 +109,7 @@ sequenceDiagram
 
 ### Estado actual
 
-El backend de la rama del [PR #16](https://github.com/pro158127/proyecto-final-lenguajes-quiz/pull/16) ya tiene los Route Handlers, dominio, repositorio Supabase y contrato HTTP. La interfaz de `app/page.js` todavía es una portada provisional; estas instrucciones son el handoff para implementar el frontend.
+El backend de la rama del [PR #16](https://github.com/pro158127/proyecto-final-lenguajes-quiz/pull/16) ya tiene los Route Handlers, dominio, repositorio Supabase y contrato HTTP. `app/page.js` ahora muestra un panel temporal para probar el recorrido de API; todavía no implementa las cuatro pantallas finales descritas arriba.
 
 Rutas implementadas:
 
@@ -172,4 +172,4 @@ Tras `submitAnswer`, congela la selección y muestra `isCorrect` antes de presen
 
 ### Qué está pendiente para cerrar el backend
 
-Responsable de completar esta fase: Daniel. Falta aplicar `supabase/migrations/20261121000000_quiz_schema.sql` al proyecto Supabase del equipo, configurar `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`, comprobar creación/respuesta/ranking contra esa instancia real y enlazar Vercel con sus variables. Este entorno no tiene esas credenciales ni el proyecto enlazado, así que no se afirma que el despliegue ni la persistencia remota estén verificados.
+La migración del esquema ya se aplicó y verificó en el proyecto Supabase del equipo. El smoke test local confirmó creación, recuperación y envío de una respuesta contra esa instancia. Falta desplegar en Vercel con `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` configuradas en el entorno de servidor, ejecutar allí el recorrido y comprobar la clasificación. El panel es una herramienta temporal de integración, no sustituye la interfaz de producto ni las pruebas manuales P1–P7.
