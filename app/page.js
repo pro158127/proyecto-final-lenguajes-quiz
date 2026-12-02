@@ -1,4 +1,4 @@
-import Boton from '../components/Boton.js';
+import FormularioAlias from '../components/FormularioAlias.js';
 import { textos } from '../src/client/textos.js';
 
 export default function PaginaInicio() {
@@ -7,10 +7,7 @@ export default function PaginaInicio() {
       <p className="antetitulo">{textos.nombreApp}</p>
       <h1>{textos.inicio.titulo}</h1>
       <p>{textos.inicio.descripcion}</p>
-      <Boton variante="secundario" href="/api/leaderboard" prefetch={false}>
-        {textos.inicio.consultarClasificacion}
-      </Boton>
-      <p className="nota">{textos.inicio.enConstruccion}</p>
+      <FormularioAlias />
     </main>
   );
 }

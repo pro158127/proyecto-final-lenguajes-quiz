@@ -50,6 +50,7 @@
   --espacio-5: 3rem;
 
   /* Anchos de contenido */
+  --ancho-formulario: 540px;
   --ancho-partida: 720px;
 }
 
