@@ -11,4 +11,9 @@ export const textos = Object.freeze({
     consultarClasificacion: 'Consultar la API de clasificación',
     enConstruccion: 'El juego está en construcción.',
   }),
+  // Los errores del contrato traen su propio mensaje; estos cubren lo que el servidor no alcanza a explicar.
+  errores: Object.freeze({
+    sinConexion: 'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.',
+    respuestaInvalida: 'El servidor respondió algo que no entendimos. Inténtalo de nuevo.',
+  }),
 });
