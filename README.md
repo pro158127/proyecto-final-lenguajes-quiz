@@ -78,7 +78,7 @@ API: [docs/CONTRATOS_API.md](docs/CONTRATOS_API.md).
 - **Interfaz:** `app/` y `components/` (en `app/api/` están las rutas HTTP).
 - **Lógica del cliente:** `src/client/` (API, repositorio, estado y textos).
 - **Backend:** `src/domain/` (reglas) y `src/server/` (servicios y acceso a Supabase).
-- **Datos:** tablas `game_sessions` y `game_results`; el navegador solo recuerda el alias.
+- **Datos:** tablas `game_sessions` y `game_results`; el navegador guarda el alias y el avatar.
 - **Paradigma:** clases en el dominio (`Partida`, `Question`), un reductor puro en el cliente, `async`/`await`, arreglos para datos ordenados y `Map` para búsquedas.
 
 Detalle: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
@@ -92,7 +92,10 @@ Detalle: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Mejora voluntaria
 
-Por definir.
+**Perfil y avatares.** En la portada se escoge uno de cinco avatares junto al alias (`components/SelectorAvatar.js`).
+El perfil es local, sin cuenta: se guarda en `localStorage` y aparece precargado (`src/client/repositorios/repositorio-perfil-local.js`).
+Al crear la partida se envía `avatarId`, que el backend valida y guarda (`src/domain/validation.js`, `src/server/`).
+La clasificación muestra el avatar de cada partida (`components/FilaClasificacion.js`); la lista admitida está en `src/client/logica/avatares.js`.
 
 ## Despliegue en Vercel
 
@@ -114,6 +117,7 @@ URL: https://proyecto-final-lenguajes-quiz.vercel.app · Versión de Node en Ver
 - Diez preguntas fijas y en el mismo orden; sin niveles, modos ni cuentas.
 - La API no devuelve la explicación de las preguntas, así que no hay dato curioso.
 - La limpieza de sesiones expiradas no está definida.
+- El avatar no aparece en la partida ni en el resultado, y no hay pantallas separadas de perfil.
 - `package.json` aún declara `node >=20.9` (por completar).
 
 ## Equipo
