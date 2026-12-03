@@ -11,7 +11,7 @@ import { createServer } from 'node:http';
 import { DomainError } from '../src/domain/errors.js';
 import { createGame } from '../src/domain/game.js';
 import { Question } from '../src/domain/question.js';
-import { normalizeAlias, selectGameQuestions } from '../src/domain/validation.js';
+import { normalizeAlias, normalizeAvatarId, selectGameQuestions } from '../src/domain/validation.js';
 
 const PUERTO = 4000;
 const ORIGEN_PERMITIDO = 'http://localhost:3000';
@@ -36,9 +36,10 @@ function buscarPartida(idPartida) {
   return partida;
 }
 
-function iniciar({ alias }) {
+function iniciar({ alias, avatarId }) {
   const partida = createGame({
-    gameId: randomUUID(), alias: normalizeAlias(alias), questions: preguntas, createdAt: new Date().toISOString(),
+    gameId: randomUUID(), alias: normalizeAlias(alias), avatarId: normalizeAvatarId(avatarId),
+    questions: preguntas, createdAt: new Date().toISOString(),
   });
   partidas.set(partida.id, partida);
   return partida.publicState();
@@ -53,7 +54,7 @@ function responder(idPartida, { questionId, selectedOptionId }) {
   });
   if (!duplicate) {
     partidas.set(idPartida, game);
-    if (response.result) resultados.push(response.result);
+    if (response.result) resultados.push({ ...response.result, avatarId: game.avatarId });
   }
   return response;
 }

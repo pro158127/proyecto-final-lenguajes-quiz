@@ -1,0 +1,74 @@
+.selector {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.leyenda {
+  margin-bottom: 0.625rem;
+  padding: 0;
+  color: var(--color-tinta-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* En pantallas estrechas los avatares pasan a una segunda fila en vez de desbordarse. */
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.opcion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 76px;
+  padding: 0.25rem;
+  border-radius: var(--radio-pequeno);
+  cursor: pointer;
+}
+
+/* Oculto a la vista, pero sigue siendo enfocable (no usar display: none). */
+.radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.marco {
+  display: flex;
+  border: 3px solid var(--color-borde);
+  border-radius: 50%;
+}
+
+.nombre {
+  color: var(--color-tinta-500);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.radio:checked + .marco {
+  border-color: var(--color-azul);
+}
+
+.radio:checked ~ .nombre {
+  color: var(--color-azul);
+  font-weight: 700;
+}
+
+.opcion:has(.radio:focus-visible) {
+  outline: 3px solid var(--color-azul);
+  outline-offset: 2px;
+}
+
+.error {
+  margin-top: 0.5rem;
+  color: var(--color-error-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+}

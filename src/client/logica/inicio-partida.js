@@ -1,9 +1,11 @@
 import { normalizeAlias } from '../../domain/validation.js';
+import { textos } from '../textos.js';
+import { accionParaError } from './acciones-error.js';
 
 /**
  * @typedef {{ ok: true, idPartida: string, alias: string }
- *   | { ok: false, campo: 'alias' | null, mensaje: string }} ResultadoInicio
- * `campo` indica si el error se corrige en el alias; si es null, solo cabe reintentar.
+ *   | { ok: false, campo: 'alias' | 'avatar' | null, mensaje: string }} ResultadoInicio
+ * `campo` indica qué debe corregir el jugador en el inicio; si es null, solo cabe reintentar.
  */
 
 /**
@@ -12,9 +14,10 @@ import { normalizeAlias } from '../../domain/validation.js';
  *
  * @param {string} entrada Texto escrito por el jugador.
  * @param {Pick<import('../repositorios/repositorio-partidas-api.js').RepositorioPartidas, 'iniciar'>} repositorio
+ * @param {string} [idAvatar]
  * @returns {Promise<ResultadoInicio>}
  */
-export async function iniciarPartida(entrada, repositorio) {
+export async function iniciarPartida(entrada, repositorio, idAvatar) {
   let alias;
   try {
     alias = normalizeAlias(entrada);
@@ -23,9 +26,13 @@ export async function iniciarPartida(entrada, repositorio) {
   }
 
   try {
-    const partida = await repositorio.iniciar(alias);
+    const partida = await repositorio.iniciar(alias, idAvatar);
     return { ok: true, idPartida: partida.gameId, alias };
   } catch (error) {
-    return { ok: false, campo: error.codigo === 'INVALID_ALIAS' ? 'alias' : null, mensaje: error.message };
+    const accion = accionParaError(error);
+    if (accion === 'corregir-avatar') {
+      return { ok: false, campo: 'avatar', mensaje: textos.errores.avatarInvalido };
+    }
+    return { ok: false, campo: accion === 'corregir-alias' ? 'alias' : null, mensaje: error.message };
   }
 }

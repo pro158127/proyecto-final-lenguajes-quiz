@@ -12,6 +12,14 @@ export const textos = Object.freeze({
     ayudaAlias: 'Entre 2 y 20 caracteres.',
     iniciar: '¡Hágale, a jugar!',
     creando: 'Armando su partida…',
+    leyendaAvatar: 'Escoja su avatar',
+  }),
+  avatares: Object.freeze({
+    guacamaya: 'Guacamaya',
+    jaguar: 'Jaguar',
+    tucan: 'Tucán',
+    perezoso: 'Perezoso',
+    condor: 'Cóndor',
   }),
   partida: Object.freeze({
     cargando: 'Un momentico, ya llega la pregunta…',
@@ -74,5 +82,6 @@ export const textos = Object.freeze({
   errores: Object.freeze({
     sinConexion: 'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.',
     respuestaInvalida: 'El servidor respondió algo que no entendimos. Inténtalo de nuevo.',
+    avatarInvalido: 'Ese avatar no está disponible. Escoge otro y vuelve a iniciar la partida.',
   }),
 });
