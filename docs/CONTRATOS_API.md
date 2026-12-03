@@ -28,12 +28,12 @@ La pantalla y la acción que dispara cada llamada están especificadas en [FRONT
   "id": "q-01",
   "position": 1,
   "total": 10,
-  "prompt": "¿Qué significa «parce» en Antioquia?",
+  "prompt": "¿Qué hecho se conmemora en Colombia el 20 de julio?",
   "options": [
-    { "id": "A", "label": "Una moneda antigua" },
-    { "id": "B", "label": "Un baile típico" },
-    { "id": "C", "label": "Amigo, compañero o parcero" },
-    { "id": "D", "label": "Un plato de fríjoles" }
+    { "id": "A", "label": "La batalla de Boyacá" },
+    { "id": "B", "label": "El inicio del proceso independentista en Santa Fe de Bogotá, en 1810" },
+    { "id": "C", "label": "La separación de Panamá" },
+    { "id": "D", "label": "La promulgación de la Constitución de 1991" }
   ]
 }
 ```
@@ -79,12 +79,13 @@ El cliente muestra `error.message`; no necesita interpretar texto propio del pro
 | Campo | Tipo | Regla |
 |---|---|---|
 | `alias` | string | Obligatorio; 2–20 caracteres después de recortar espacios. |
+| `avatarId` | string o null | Opcional; `guacamaya`, `jaguar`, `tucan`, `perezoso` o `condor`. Si se omite o es `null`, se guarda `null`. |
 
 ```json
-{ "alias": "  Luna  " }
+{ "alias": "  Luna  ", "avatarId": "jaguar" }
 ```
 
-No enviar `gameId`, preguntas, opciones correctas ni puntaje. El servidor recorta el alias y crea el estado inicial.
+No enviar `gameId`, preguntas, opciones correctas ni puntaje. El servidor recorta el alias, valida el avatar si se envía y crea el estado inicial.
 
 **Respuesta: `201 Created`**
 
@@ -97,12 +98,12 @@ No enviar `gameId`, preguntas, opciones correctas ni puntaje. El servidor recort
     "id": "q-01",
     "position": 1,
     "total": 10,
-    "prompt": "¿Qué significa «parce» en Antioquia?",
+    "prompt": "¿Qué hecho se conmemora en Colombia el 20 de julio?",
     "options": [
-      { "id": "A", "label": "Una moneda antigua" },
-      { "id": "B", "label": "Un baile típico" },
-      { "id": "C", "label": "Amigo, compañero o parcero" },
-      { "id": "D", "label": "Un plato de fríjoles" }
+      { "id": "A", "label": "La batalla de Boyacá" },
+      { "id": "B", "label": "El inicio del proceso independentista en Santa Fe de Bogotá, en 1810" },
+      { "id": "C", "label": "La separación de Panamá" },
+      { "id": "D", "label": "La promulgación de la Constitución de 1991" }
     ]
   }
 }
@@ -116,6 +117,7 @@ El frontend guarda `gameId` en la URL `/game/{gameId}` y muestra `question`.
 |---|---|---|
 | `400` | `INVALID_REQUEST` | Indicar que la solicitud no tiene JSON con el formato esperado. |
 | `400` | `INVALID_ALIAS` | Mantener al usuario en Inicio, enfocar Alias y mostrar el mensaje. |
+| `400` | `INVALID_AVATAR` | El avatar no pertenece a los valores admitidos; pedir una selección válida. |
 | `503` | `STORAGE_UNAVAILABLE` | No iniciar la pantalla de juego; mostrar error y opción Reintentar. |
 
 ### B. Recuperar partida — `GET /api/games/{gameId}`
@@ -261,6 +263,7 @@ Un reintento idéntico de una respuesta ya procesada es idempotente: el backend 
     {
       "rank": 1,
       "alias": "Luna",
+      "avatarId": "guacamaya",
       "correctCount": 10,
       "incorrectCount": 0,
       "score": 100,
@@ -269,6 +272,7 @@ Un reintento idéntico de una respuesta ya procesada es idempotente: el backend 
     {
       "rank": 2,
       "alias": "Mateo",
+      "avatarId": null,
       "correctCount": 9,
       "incorrectCount": 1,
       "score": 90,
@@ -279,6 +283,7 @@ Un reintento idéntico de una respuesta ya procesada es idempotente: el backend 
 ```
 
 `items` puede estar vacío. Si hay más registros, la API devuelve como máximo cinco. Ordena por puntaje descendente y, en empate, por consecutivo de registro ascendente. La interfaz representa el array recibido sin reordenarlo.
+Cada item incluye `avatarId`, que contiene uno de los valores admitidos o `null` si la partida se creó sin avatar.
 
 **Errores:** `400 INVALID_LIMIT` si el límite no es entero entre 1 y 5; `503 STORAGE_UNAVAILABLE` si falla Supabase. Un error no se presenta como lista vacía.
 
@@ -286,7 +291,7 @@ Un reintento idéntico de una respuesta ya procesada es idempotente: el backend 
 
 | Acción de frontend | Método y ruta | Body request | Éxito |
 |---|---|---|---|
-| Iniciar o replay | `POST /api/games` | `{ "alias": "Luna" }` | `201`: `gameId`, `status`, `progress`, `question` |
+| Iniciar o replay | `POST /api/games` | `{ "alias": "Luna", "avatarId": "jaguar" }` (`avatarId` opcional) | `201`: `gameId`, `status`, `progress`, `question` |
 | Abrir/recuperar juego | `GET /api/games/{gameId}` | Ninguno | `200`: partida activa (`question`) o terminada (`result`) |
 | Confirmar opción | `POST /api/games/{gameId}/answers` | `{ "questionId": "q-01", "selectedOptionId": "C" }` | `200`: feedback y siguiente pregunta, o resultado final |
 | Abrir ranking | `GET /api/leaderboard?limit=5` | Ninguno | `200`: `{ "items": [...] }` |

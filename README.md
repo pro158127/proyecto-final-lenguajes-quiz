@@ -1,8 +1,8 @@
 # Sabe a Colombia · Reto Quiz
 
-Trivia web de un solo jugador sobre regionalismos de Colombia, proyecto final de Lenguajes de Programación. El jugador escribe un alias, responde diez preguntas de cuatro opciones, recibe un puntaje sobre 100 y consulta las cinco mejores partidas. La mascota es Frontino.
+Trivia web de un solo jugador sobre cultura general e historia de Colombia, proyecto final de Lenguajes de Programación. El jugador escribe un alias, responde diez preguntas de cuatro opciones, recibe un puntaje sobre 100 y consulta las cinco mejores partidas. La mascota es Frontino.
 
-El banco tiene 37 preguntas; cada partida usa diez fijas (`src/data/`). Cada acierto suma 10 puntos y cada error 0.
+El banco (`src/data/cultura_general_colombia.json`) tiene 37 preguntas sobre historia, cultura, patrimonio y símbolos del país; cada partida usa las diez fijas de `src/data/seleccion_partida.json`. Cada acierto suma 10 puntos y cada error 0.
 
 **Aplicación desplegada:** https://proyecto-final-lenguajes-quiz.vercel.app
 

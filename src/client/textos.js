@@ -2,12 +2,12 @@
 export const textos = Object.freeze({
   nombreApp: 'Sabe a Colombia',
   metadatos: Object.freeze({
-    titulo: 'Sabe a Colombia | Trivia de regionalismos',
-    descripcion: 'Trivia para poner a prueba lo que sabes de los regionalismos colombianos.',
+    titulo: 'Sabe a Colombia | Cultura general e historia',
+    descripcion: 'Trivia para poner a prueba lo que sabes de la historia y la cultura de Colombia.',
   }),
   inicio: Object.freeze({
-    titulo: '¿Qué tanto sabes de los regionalismos de Colombia?',
-    descripcion: 'Una trivia de diez preguntas para recorrer palabras y expresiones de distintas regiones.',
+    titulo: '¿Qué tanto sabes de Colombia?',
+    descripcion: 'Una trivia de diez preguntas sobre la historia, la cultura y el patrimonio del país.',
     etiquetaAlias: 'Alias',
     ayudaAlias: 'Entre 2 y 20 caracteres.',
     iniciar: '¡Hágale, a jugar!',

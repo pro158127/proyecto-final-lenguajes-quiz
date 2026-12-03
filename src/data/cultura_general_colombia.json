@@ -1,0 +1,598 @@
+{
+  "titulo": "Trivia de cultura general e historia de Colombia",
+  "total_preguntas": 37,
+  "preguntas": [
+    {
+      "id": 1,
+      "region": "Bogotá",
+      "tema": "Independencia",
+      "pregunta": "¿Qué hecho se conmemora en Colombia el 20 de julio?",
+      "opciones": {
+        "A": "La batalla de Boyacá",
+        "B": "El inicio del proceso independentista en Santa Fe de Bogotá, en 1810",
+        "C": "La separación de Panamá",
+        "D": "La promulgación de la Constitución de 1991"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "B",
+      "explicacion": "El 20 de julio de 1810 ocurrió en Santa Fe de Bogotá un levantamiento que dio inicio al proceso de independencia de la Nueva Granada."
+    },
+    {
+      "id": 2,
+      "region": "Boyacá",
+      "tema": "Campaña libertadora",
+      "pregunta": "¿Qué batalla de 1819 es conocida por la acción de la caballería de Juan José Rondón?",
+      "opciones": {
+        "A": "La batalla de Cartagena",
+        "B": "La batalla de Cúcuta",
+        "C": "La batalla del Pantano de Vargas",
+        "D": "La batalla de Palonegro"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "C",
+      "explicacion": "La batalla del Pantano de Vargas se libró el 25 de julio de 1819 durante la campaña libertadora de la Nueva Granada."
+    },
+    {
+      "id": 3,
+      "region": "Colombia",
+      "tema": "Personajes históricos",
+      "pregunta": "¿Qué título histórico recibe Simón Bolívar por su papel en las independencias suramericanas?",
+      "opciones": {
+        "A": "El Hombre de las Leyes",
+        "B": "El Sabio de Caldas",
+        "C": "El Precursor",
+        "D": "El Libertador"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "D",
+      "explicacion": "Simón Bolívar es conocido como El Libertador por su liderazgo en las guerras de independencia de varios países suramericanos."
+    },
+    {
+      "id": 4,
+      "region": "Santander",
+      "tema": "Personajes históricos",
+      "pregunta": "¿Con qué sobrenombre se conoce a Francisco de Paula Santander?",
+      "opciones": {
+        "A": "El Hombre de las Leyes",
+        "B": "El Libertador del mar",
+        "C": "El Sabio de Bogotá",
+        "D": "El Poeta de los Andes"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "A",
+      "explicacion": "Francisco de Paula Santander recibió el sobrenombre de El Hombre de las Leyes por su papel en la organización jurídica de la república."
+    },
+    {
+      "id": 5,
+      "region": "Nueva Granada y Venezuela",
+      "tema": "Gran Colombia",
+      "pregunta": "¿Qué territorios actuales formaron parte de la República de Colombia conocida como Gran Colombia?",
+      "opciones": {
+        "A": "Colombia, Perú y Bolivia",
+        "B": "Los territorios de las actuales Colombia, Venezuela, Ecuador y Panamá",
+        "C": "Colombia, Chile y Argentina",
+        "D": "Colombia, Brasil y Uruguay"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "La Gran Colombia reunió territorios que hoy corresponden a Colombia, Venezuela, Ecuador y Panamá, además de zonas fronterizas que cambiaron con el tiempo."
+    },
+    {
+      "id": 6,
+      "region": "Colombia",
+      "tema": "Constituciones",
+      "pregunta": "¿Qué cambio político caracterizó a la Constitución colombiana de 1886?",
+      "opciones": {
+        "A": "Estableció el voto femenino nacional",
+        "B": "Convirtió al país en una monarquía",
+        "C": "Creó la Gran Colombia",
+        "D": "Reemplazó el modelo federal por un Estado centralista"
+      },
+      "dificultad": "dificil",
+      "puntaje": 20,
+      "respuesta_correcta": "D",
+      "explicacion": "La Constitución de 1886 organizó un Estado centralista, en reemplazo del sistema federal establecido en la Constitución de 1863."
+    },
+    {
+      "id": 7,
+      "region": "Boyacá",
+      "tema": "Independencia",
+      "pregunta": "¿Qué batalla del 7 de agosto de 1819 fue decisiva para la independencia de la Nueva Granada?",
+      "opciones": {
+        "A": "La batalla de Boyacá",
+        "B": "La batalla de Ayacucho",
+        "C": "La batalla de Junín",
+        "D": "La batalla de Carabobo"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "A",
+      "explicacion": "La victoria patriota en la batalla de Boyacá abrió el camino hacia Santa Fe y fue decisiva en la campaña libertadora de 1819."
+    },
+    {
+      "id": 8,
+      "region": "Colombia",
+      "tema": "Símbolos nacionales",
+      "pregunta": "¿Quién escribió la letra del Himno Nacional de Colombia?",
+      "opciones": {
+        "A": "José Asunción Silva",
+        "B": "Jorge Isaacs",
+        "C": "Rafael Núñez",
+        "D": "José Eustasio Rivera"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "C",
+      "explicacion": "La letra del himno fue escrita por Rafael Núñez y la música fue compuesta por Oreste Síndici."
+    },
+    {
+      "id": 9,
+      "region": "Colombia",
+      "tema": "Símbolos naturales",
+      "pregunta": "¿Cuál es la flor nacional de Colombia?",
+      "opciones": {
+        "A": "La rosa de los Andes",
+        "B": "La Cattleya trianae",
+        "C": "El frailejón",
+        "D": "La flor de cayena"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "B",
+      "explicacion": "La orquídea Cattleya trianae, también llamada flor de mayo, es la flor nacional de Colombia."
+    },
+    {
+      "id": 10,
+      "region": "Altiplano Cundiboyacense",
+      "tema": "Pueblos indígenas",
+      "pregunta": "¿Qué pueblo indígena habitó principalmente el altiplano cundiboyacense antes de la conquista española?",
+      "opciones": {
+        "A": "Los wayuu",
+        "B": "Los embera",
+        "C": "Los tikuna",
+        "D": "Los muiscas"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "D",
+      "explicacion": "Los muiscas habitaron el altiplano de la cordillera Oriental, en territorios que hoy corresponden principalmente a Cundinamarca y Boyacá."
+    },
+    {
+      "id": 11,
+      "region": "Guatavita",
+      "tema": "Culturas prehispánicas",
+      "pregunta": "¿Con qué pueblo indígena se relaciona tradicionalmente la leyenda de El Dorado y la laguna de Guatavita?",
+      "opciones": {
+        "A": "Los muiscas",
+        "B": "Los quimbayas",
+        "C": "Los taironas",
+        "D": "Los zenúes"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "A",
+      "explicacion": "La leyenda de El Dorado se relaciona con relatos sobre ceremonias y ofrendas muiscas en la laguna de Guatavita."
+    },
+    {
+      "id": 12,
+      "region": "Cartagena",
+      "tema": "Independencia",
+      "pregunta": "¿En qué año declaró Cartagena su independencia absoluta de España?",
+      "opciones": {
+        "A": "1808",
+        "B": "1810",
+        "C": "1811",
+        "D": "1819"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "C",
+      "explicacion": "Cartagena declaró su independencia absoluta el 11 de noviembre de 1811."
+    },
+    {
+      "id": 13,
+      "region": "Santa Fe de Bogotá",
+      "tema": "Fundación de ciudades",
+      "pregunta": "¿A quién se atribuye tradicionalmente la fundación hispánica de Bogotá en 1538?",
+      "opciones": {
+        "A": "Pedro de Heredia",
+        "B": "Gonzalo Jiménez de Quesada",
+        "C": "Rodrigo de Bastidas",
+        "D": "Sebastián de Belalcázar"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "La fundación hispánica de Santa Fe de Bogotá se atribuye tradicionalmente a Gonzalo Jiménez de Quesada, el 6 de agosto de 1538."
+    },
+    {
+      "id": 14,
+      "region": "Santa Marta",
+      "tema": "Fundación de ciudades",
+      "pregunta": "¿Cuál de estas ciudades fue fundada en 1525 por Rodrigo de Bastidas?",
+      "opciones": {
+        "A": "Popayán",
+        "B": "Cali",
+        "C": "Cartagena",
+        "D": "Santa Marta"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "D",
+      "explicacion": "Rodrigo de Bastidas fundó Santa Marta en 1525, ciudad considerada la más antigua entre las fundaciones españolas que continúan habitadas en Colombia."
+    },
+    {
+      "id": 15,
+      "region": "Cartagena",
+      "tema": "Fundación de ciudades",
+      "pregunta": "¿Quién fundó Cartagena de Indias en 1533?",
+      "opciones": {
+        "A": "Pedro de Heredia",
+        "B": "Gonzalo Jiménez de Quesada",
+        "C": "Rodrigo de Bastidas",
+        "D": "Gonzalo Suárez Rendón"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "A",
+      "explicacion": "Cartagena de Indias fue fundada por Pedro de Heredia en 1533."
+    },
+    {
+      "id": 16,
+      "region": "Colombia",
+      "tema": "Conflictos históricos",
+      "pregunta": "¿Entre qué años ocurrió la Guerra de los Mil Días?",
+      "opciones": {
+        "A": "1876–1877",
+        "B": "1810–1811",
+        "C": "1899–1902",
+        "D": "1932–1933"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "C",
+      "explicacion": "La Guerra de los Mil Días fue un conflicto civil colombiano que se desarrolló entre 1899 y 1902."
+    },
+    {
+      "id": 17,
+      "region": "Panamá y Colombia",
+      "tema": "Historia republicana",
+      "pregunta": "¿En qué año se separó Panamá de Colombia?",
+      "opciones": {
+        "A": "1886",
+        "B": "1903",
+        "C": "1910",
+        "D": "1928"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "Panamá se separó de Colombia en 1903, después de haber formado parte de la república y de sus entidades políticas anteriores."
+    },
+    {
+      "id": 18,
+      "region": "Eje Cafetero",
+      "tema": "Patrimonio cultural",
+      "pregunta": "¿En qué año fue inscrito el Paisaje Cultural Cafetero de Colombia en la Lista de Patrimonio Mundial de la UNESCO?",
+      "opciones": {
+        "A": "1995",
+        "B": "2001",
+        "C": "2018",
+        "D": "2011"
+      },
+      "dificultad": "dificil",
+      "puntaje": 20,
+      "respuesta_correcta": "D",
+      "explicacion": "La UNESCO inscribió el Paisaje Cultural Cafetero de Colombia como Patrimonio Mundial en 2011."
+    },
+    {
+      "id": 19,
+      "region": "Bogotá",
+      "tema": "Historia del siglo XX",
+      "pregunta": "¿Qué hecho ocurrido el 9 de abril de 1948 desencadenó el Bogotazo?",
+      "opciones": {
+        "A": "La firma de la Constitución de 1991",
+        "B": "La muerte de Jorge Eliécer Gaitán",
+        "C": "La separación de Panamá",
+        "D": "La batalla de Boyacá"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "El asesinato del líder político Jorge Eliécer Gaitán el 9 de abril de 1948 provocó una revuelta conocida como el Bogotazo."
+    },
+    {
+      "id": 20,
+      "region": "Colombia",
+      "tema": "Constituciones",
+      "pregunta": "¿Qué Constitución vigente fue promulgada en Colombia en 1991?",
+      "opciones": {
+        "A": "La Constitución Política de Colombia de 1991",
+        "B": "La Constitución de Cúcuta de 1821",
+        "C": "La Constitución de Rionegro de 1863",
+        "D": "La Constitución de 1886"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "A",
+      "explicacion": "La Constitución de 1991 reemplazó la de 1886 y definió a Colombia como una nación pluriétnica y multicultural."
+    },
+    {
+      "id": 21,
+      "region": "Cauca",
+      "tema": "Patrimonio arqueológico",
+      "pregunta": "¿Por qué es reconocido principalmente el Parque Arqueológico Nacional de Tierradentro?",
+      "opciones": {
+        "A": "Por sus murallas coloniales",
+        "B": "Por sus observatorios astronómicos modernos",
+        "C": "Por sus hipogeos o tumbas subterráneas",
+        "D": "Por sus fuertes navales"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "C",
+      "explicacion": "Tierradentro, en el Cauca, es conocido por sus hipogeos prehispánicos decorados y forma parte del Patrimonio Mundial de la UNESCO."
+    },
+    {
+      "id": 22,
+      "region": "Bolívar",
+      "tema": "Patrimonio histórico",
+      "pregunta": "¿Cuál población de Bolívar es conocida por su arquitectura colonial y su relación con el río Magdalena?",
+      "opciones": {
+        "A": "Ráquira",
+        "B": "Santa Cruz de Mompox",
+        "C": "Villa de Leyva",
+        "D": "Honda"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "Santa Cruz de Mompox conserva un conjunto histórico colonial junto al río Magdalena y está inscrita como Patrimonio Mundial de la UNESCO."
+    },
+    {
+      "id": 23,
+      "region": "Huila",
+      "tema": "Patrimonio arqueológico",
+      "pregunta": "¿Qué se destaca en el Parque Arqueológico de San Agustín?",
+      "opciones": {
+        "A": "Esculturas monumentales de piedra y sitios funerarios prehispánicos",
+        "B": "Una ciudad amurallada del siglo XVIII",
+        "C": "Petroglifos vikingos",
+        "D": "Un conjunto de pirámides mayas"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "A",
+      "explicacion": "San Agustín, en el Huila, reúne esculturas megalíticas y monumentos funerarios de una antigua cultura de la región andina."
+    },
+    {
+      "id": 24,
+      "region": "Barranquilla",
+      "tema": "Fiestas tradicionales",
+      "pregunta": "¿En qué ciudad se celebra el Carnaval reconocido como una de las principales fiestas culturales de Colombia?",
+      "opciones": {
+        "A": "Manizales",
+        "B": "Tunja",
+        "C": "Neiva",
+        "D": "Barranquilla"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "D",
+      "explicacion": "El Carnaval de Barranquilla es una celebración de gran importancia cultural y está inscrito por la UNESCO como patrimonio cultural inmaterial."
+    },
+    {
+      "id": 25,
+      "region": "Pacífico Sur",
+      "tema": "Música tradicional",
+      "pregunta": "¿Qué instrumento es central en la música tradicional de marimba del Pacífico Sur colombiano?",
+      "opciones": {
+        "A": "El bandoneón",
+        "B": "La marimba de chonta",
+        "C": "El arpa llanera",
+        "D": "La zampoña"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "La marimba de chonta acompaña cantos y bailes tradicionales del Pacífico Sur colombiano, reconocidos por la UNESCO."
+    },
+    {
+      "id": 26,
+      "region": "Nariño",
+      "tema": "Fiestas tradicionales",
+      "pregunta": "¿En qué ciudad se celebra el Carnaval de Negros y Blancos?",
+      "opciones": {
+        "A": "Popayán",
+        "B": "Pasto",
+        "C": "Ipiales",
+        "D": "Quibdó"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "B",
+      "explicacion": "El Carnaval de Negros y Blancos se celebra en Pasto, capital del departamento de Nariño."
+    },
+    {
+      "id": 27,
+      "region": "Cesar",
+      "tema": "Música tradicional",
+      "pregunta": "¿En qué ciudad se realiza el Festival de la Leyenda Vallenata?",
+      "opciones": {
+        "A": "Valledupar",
+        "B": "Sincelejo",
+        "C": "Riohacha",
+        "D": "Montería"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "A",
+      "explicacion": "El Festival de la Leyenda Vallenata se celebra en Valledupar, capital del Cesar."
+    },
+    {
+      "id": 28,
+      "region": "Colombia",
+      "tema": "Literatura",
+      "pregunta": "¿En qué año recibió Gabriel García Márquez el Premio Nobel de Literatura?",
+      "opciones": {
+        "A": "1967",
+        "B": "1975",
+        "C": "1982",
+        "D": "1991"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "C",
+      "explicacion": "Gabriel García Márquez recibió el Premio Nobel de Literatura en 1982."
+    },
+    {
+      "id": 29,
+      "region": "Magdalena Grande",
+      "tema": "Música tradicional",
+      "pregunta": "¿Qué instrumentos forman la agrupación tradicional del vallenato?",
+      "opciones": {
+        "A": "Tiple, bandola y guitarra",
+        "B": "Marimba, cununo y guasá",
+        "C": "Flauta, tambora y gaita",
+        "D": "Acordeón, caja y guacharaca"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "D",
+      "explicacion": "El acordeón, la caja y la guacharaca son instrumentos característicos del vallenato, música tradicional del Magdalena Grande."
+    },
+    {
+      "id": 30,
+      "region": "Antioquia",
+      "tema": "Artes plásticas",
+      "pregunta": "¿En qué ciudad nació el artista colombiano Fernando Botero?",
+      "opciones": {
+        "A": "Cali",
+        "B": "Medellín",
+        "C": "Cartagena",
+        "D": "Pereira"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "Fernando Botero nació en Medellín en 1932 y desarrolló un estilo reconocible por sus formas volumétricas."
+    },
+    {
+      "id": 31,
+      "region": "Colombia",
+      "tema": "Símbolos naturales",
+      "pregunta": "¿Cuál es el ave nacional de Colombia?",
+      "opciones": {
+        "A": "El águila harpía",
+        "B": "El flamenco rosado",
+        "C": "El cóndor de los Andes",
+        "D": "El tucán del Chocó"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "C",
+      "explicacion": "El cóndor de los Andes es el ave nacional de Colombia y aparece en el escudo del país."
+    },
+    {
+      "id": 32,
+      "region": "Quindío",
+      "tema": "Símbolos naturales",
+      "pregunta": "¿Qué especie vegetal es el árbol nacional de Colombia?",
+      "opciones": {
+        "A": "El guayacán amarillo",
+        "B": "La palma de cera del Quindío",
+        "C": "El roble andino",
+        "D": "El samán"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "La palma de cera del Quindío, Ceroxylon quindiuense, fue declarada árbol nacional de Colombia."
+    },
+    {
+      "id": 33,
+      "region": "Colombia",
+      "tema": "Símbolos nacionales",
+      "pregunta": "¿Cuáles son los colores de la bandera de Colombia, de arriba hacia abajo?",
+      "opciones": {
+        "A": "Amarillo, azul y rojo",
+        "B": "Azul, blanco y rojo",
+        "C": "Rojo, amarillo y verde",
+        "D": "Verde, amarillo y azul"
+      },
+      "dificultad": "facil",
+      "puntaje": 10,
+      "respuesta_correcta": "A",
+      "explicacion": "La bandera nacional tiene tres franjas horizontales: amarilla en la parte superior, azul en el centro y roja en la inferior."
+    },
+    {
+      "id": 34,
+      "region": "Magdalena",
+      "tema": "Literatura",
+      "pregunta": "¿En qué municipio del Magdalena nació Gabriel García Márquez?",
+      "opciones": {
+        "A": "Ciénaga",
+        "B": "Fundación",
+        "C": "Aracataca",
+        "D": "El Banco"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "C",
+      "explicacion": "Gabriel García Márquez nació en Aracataca, Magdalena, el 6 de marzo de 1927."
+    },
+    {
+      "id": 35,
+      "region": "Caribe colombiano",
+      "tema": "Música tradicional",
+      "pregunta": "¿En qué región de Colombia se desarrolló principalmente la cumbia?",
+      "opciones": {
+        "A": "La Amazonía",
+        "B": "La región Caribe",
+        "C": "Los Llanos Orientales",
+        "D": "El altiplano cundiboyacense"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "La cumbia es una expresión musical y dancística asociada con el Caribe colombiano y con influencias indígenas, africanas y europeas."
+    },
+    {
+      "id": 36,
+      "region": "Colombia",
+      "tema": "Juegos tradicionales",
+      "pregunta": "¿Cuál juego fue reconocido oficialmente como deporte nacional de Colombia?",
+      "opciones": {
+        "A": "La rana",
+        "B": "El tejo",
+        "C": "El bolo criollo",
+        "D": "La chaza"
+      },
+      "dificultad": "medio",
+      "puntaje": 15,
+      "respuesta_correcta": "B",
+      "explicacion": "El tejo, juego tradicional de origen indígena, fue reconocido como deporte nacional de Colombia mediante la Ley 613 de 2000."
+    },
+    {
+      "id": 37,
+      "region": "Amazonía colombiana",
+      "tema": "Patrimonio natural y cultural",
+      "pregunta": "¿Qué parque colombiano es conocido por sus tepuyes y antiguas pinturas rupestres, y está inscrito como Patrimonio Mundial?",
+      "opciones": {
+        "A": "El Parque Nacional Natural Serranía de Chiribiquete",
+        "B": "El Parque Nacional Natural Tayrona",
+        "C": "El Parque Nacional Natural Los Nevados",
+        "D": "El Santuario de Fauna y Flora Malpelo"
+      },
+      "dificultad": "dificil",
+      "puntaje": 20,
+      "respuesta_correcta": "A",
+      "explicacion": "Chiribiquete, en la Amazonía colombiana, combina paisajes de tepuyes, biodiversidad y un extenso conjunto de arte rupestre; la UNESCO lo inscribió en 2018."
+    }
+  ]
+}

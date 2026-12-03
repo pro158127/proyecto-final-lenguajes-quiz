@@ -16,7 +16,7 @@ El reparto es una asignación inicial. El equipo debe acordar revisiones cruzada
 
 | Fechas | Fase | Salida verificable |
 |---|---|---|
-| 21–22 nov. | Inicio y definición | Repositorio, tema elegido, banco fuente de 37 regionalismos, selección fija de diez y pantallas bosquejadas. |
+| 21–22 nov. | Inicio y definición | Repositorio, trivia de cultura general e historia de Colombia, banco fuente de 37 preguntas y selección fija de diez. |
 | 23–24 nov. | Dominio y reglas | Alias, `Pregunta`, `Partida`, respuestas únicas y reglas de puntaje implementadas y probables en aislamiento. |
 | 25–26 nov. | Recorrido jugable | Interfaz conectada al backend; se completa partida desde inicio hasta resumen. |
 | 27–28 nov. | Persistencia y clasificación | Supabase conectado; partida final guardada una vez; historial y top cinco con desempate correctos. |

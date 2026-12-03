@@ -4,7 +4,7 @@ export class Question {
     this.id = `q-${String(position).padStart(2, '0')}`;
     this.position = position;
     this.region = source.region;
-    this.term = source.palabra;
+    this.topic = source.tema;
     this.prompt = source.pregunta;
     this.options = ['A', 'B', 'C', 'D'].map((id) => ({ id, label: source.opciones[id] }));
     this.correctOptionId = source.respuesta_correcta;

@@ -5,8 +5,8 @@ export const runtime = 'nodejs';
 
 export async function POST(request) {
   try {
-    const { alias } = await readJson(request);
-    return json(await startGame(alias), 201);
+    const { alias, avatarId } = await readJson(request);
+    return json(await startGame(alias, avatarId), 201);
   } catch (error) {
     return errorResponse(error);
   }
