@@ -42,6 +42,7 @@ export function gameFromRow(row, questions) {
   return new Partida({
     gameId: row.id,
     alias: row.alias,
+    avatarId: row.avatar_id ?? null,
     questions,
     currentPosition: row.current_position,
     answers: row.answers,

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { answerQuestion, createGame, toPublicQuestion } from '../../domain/game.js';
 import { DomainError } from '../../domain/errors.js';
-import { normalizeAlias } from '../../domain/validation.js';
+import { normalizeAlias, normalizeAvatarId } from '../../domain/validation.js';
 import { applyGameAnswer, findGameResult, findGameSession, insertGameSession } from '../repositories/game-repository.js';
 import { gameQuestions } from '../question-data.js';
 import { gameFromRow } from '../http.js';
@@ -14,10 +14,11 @@ function validateGameId(gameId) {
   }
 }
 
-export async function startGame(rawAlias) {
+export async function startGame(rawAlias, rawAvatarId = null) {
   const alias = normalizeAlias(rawAlias);
+  const avatarId = normalizeAvatarId(rawAvatarId);
   const now = new Date().toISOString();
-  const game = createGame({ gameId: randomUUID(), alias, questions: gameQuestions, createdAt: now });
+  const game = createGame({ gameId: randomUUID(), alias, avatarId, questions: gameQuestions, createdAt: now });
   await insertGameSession(game);
   return {
     gameId: game.id,
