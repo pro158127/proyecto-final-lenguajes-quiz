@@ -20,8 +20,8 @@ El backend valida y calcula el puntaje; no confía en un total calculado solo po
 ```text
 .
 ├── app/
-│   ├── page.js                           # Portada temporal de prueba del backend
-│   ├── backend-test-panel.js             # Cliente de prueba de los endpoints
+│   ├── page.js                           # Inicio
+│   ├── backend-test-panel.js             # Panel de prueba, visible en /diagnostico (HABILITAR_DIAGNOSTICO=1)
 │   ├── game/[gameId]/page.js             # Pregunta y retroalimentación
 │   ├── result/[gameId]/page.js           # Resultado final
 │   ├── leaderboard/page.js              # Clasificación
@@ -62,7 +62,7 @@ Los Route Handlers usan runtime Node.js. Las páginas/componentes llaman al clie
 |---|---|---|---|
 | Definición y requisitos | Tema, diez preguntas, estructura y plan | RF-03; RNF-07/08 | Banco y documentación revisados |
 | Dominio del juego | Alias, Pregunta, Partida, secuencia, puntaje y finalización | RF-01 a RF-04, RF-07/08; U1–U3 | Reglas ejecutables aisladas de interfaz y base de datos |
-| Interfaz Next.js | Inicio, juego, progreso, feedback, resultado, replay | RF-01 a RF-04, RF-07/08, RF-12; RNF-04/09 | Panel temporal prueba creación, recuperación y respuestas; pantallas finales pendientes |
+| Interfaz Next.js | Inicio, juego, progreso, feedback, resultado, replay | RF-01 a RF-04, RF-07/08, RF-12; RNF-04/09 | Pantallas de inicio, partida, resultado y clasificación; el panel de prueba está en `/diagnostico` (`HABILITAR_DIAGNOSTICO=1`) |
 | API Next.js | Validación HTTP y contratos JSON entre UI y lógica | RF-01 a RF-12; RNF-03/05 | Route Handlers según `CONTRATOS_API.md` |
 | Datos Supabase | Sesiones temporales y resultados finales; clasificación | RF-05/06; RNF-05 | Persistencia única, recuperación y orden estable |
 | Pruebas y calidad | Unitarias, API y escenarios manuales | RNF-06; P1–P7 | U1–U3, flujo API con doble de Supabase y P1–P7 documentadas |
