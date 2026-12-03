@@ -109,7 +109,7 @@ sequenceDiagram
 
 ### Estado actual
 
-El backend de la rama del [PR #16](https://github.com/pro158127/proyecto-final-lenguajes-quiz/pull/16) ya tiene los Route Handlers, dominio, repositorio Supabase y contrato HTTP. `app/page.js` ahora muestra un panel temporal para crear/recuperar una partida, responder preguntas y consultar la clasificación; todavía no implementa las cuatro pantallas finales descritas arriba.
+El backend de la rama del [PR #16](https://github.com/pro158127/proyecto-final-lenguajes-quiz/pull/16) ya tiene los Route Handlers, dominio, repositorio Supabase y contrato HTTP. El panel temporal para crear/recuperar una partida, responder preguntas y consultar la clasificación está en `/diagnostico`, habilitado solo con `HABILITAR_DIAGNOSTICO=1`; las cuatro pantallas descritas arriba ya están implementadas.
 
 Rutas implementadas:
 

@@ -41,11 +41,11 @@ Las respuestas son JSON y llevan `Cache-Control: no-store`. Los fallos de almace
 
 ## Panel provisional de prueba
 
-La portada `/` sirve temporalmente para comprobar el backend local o desplegado: crea una partida, la recupera, permite enviar las diez respuestas, consultar el resultado guardado y leer los cinco mejores resultados. Usa `fetch` al mismo origen y no necesita ni expone credenciales de Supabase en el navegador. Cada prueba que se inicia crea una sesión real; si se completan las diez preguntas, también agrega un resultado a la clasificación. Esta herramienta no reemplaza las pantallas finales del juego.
+La ruta `/diagnostico`, habilitada solo con `HABILITAR_DIAGNOSTICO=1`, sirve temporalmente para comprobar el backend local o desplegado: crea una partida, la recupera, permite enviar las diez respuestas, consultar el resultado guardado y leer los cinco mejores resultados. Usa `fetch` al mismo origen y no necesita ni expone credenciales de Supabase en el navegador. Cada prueba que se inicia crea una sesión real; si se completan las diez preguntas, también agrega un resultado a la clasificación. Esta herramienta no reemplaza las pantallas finales del juego.
 
 ## Configuración local
 
-Requisitos: Node.js 20.9 o superior y un proyecto Supabase.
+Requisitos: Node.js 22 y un proyecto Supabase. Se pide Node 22 porque la integración continua usa esa versión y `@supabase/supabase-js` la requiere.
 
 1. Instala dependencias con `npm ci`.
 2. Copia `.env.example` a `.env.local`.
@@ -90,11 +90,11 @@ En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` complet
 
 ## Despliegue en Vercel
 
-El repositorio no está enlazado a un proyecto Vercel y no se ha confirmado un despliegue remoto. Para probarlo:
+Hay un proyecto desplegado en https://proyecto-final-lenguajes-quiz.vercel.app. Para configurar y probar un despliegue:
 
 1. Importa el repositorio en Vercel y conserva la detección automática del framework Next.js.
 2. En **Settings → Environment Variables**, agrega `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` para los entornos que vayas a probar (Preview y/o Production). La clave de servicio debe permanecer como variable de servidor: sin prefijo `NEXT_PUBLIC_`, no la guardes en Git ni la compartas en chats.
-3. Despliega y abre la URL asignada. En `/`, crea y recupera una partida, envía respuestas si quieres verificar persistencia y pulsa **Consultar clasificación** para probar `GET /api/leaderboard?limit=5`.
+3. Despliega y abre la URL asignada. En `/diagnostico` (requiere `HABILITAR_DIAGNOSTICO=1`, definida solo en Preview), crea y recupera una partida, envía respuestas si quieres verificar persistencia y pulsa **Consultar clasificación** para probar `GET /api/leaderboard?limit=5`.
 4. Comprueba los estados HTTP en “Solicitudes realizadas”. Una clasificación vacía con HTTP 200 es válida; un error de almacenamiento debe permanecer visible como error.
 
 La configuración de variables y el despliegue requieren acceso a la cuenta Vercel del equipo. No se declaran como realizados hasta validar el panel en una URL de Preview o Production.
