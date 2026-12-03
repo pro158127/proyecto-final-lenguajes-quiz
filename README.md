@@ -1,10 +1,10 @@
 # Reto Quiz
 
-Trivia web sobre regionalismos de Colombia para el proyecto final de Lenguajes de Programación. Usa Next.js sobre Node.js, Supabase para persistencia y Vercel para despliegue.
+Trivia web de cultura general e historia de Colombia para el proyecto final de Lenguajes de Programación. Usa Next.js sobre Node.js, Supabase para persistencia y Vercel para despliegue.
 
 ## Tema y preguntas
 
-El banco fuente contiene 37 preguntas en `src/data/regionalismos_colombia.json`. Cada partida básica usa las diez preguntas fijas listadas en `src/data/seleccion_partida.json`, cubriendo diez regiones. La puntuación del juego es 10 por acierto y 0 por error; se ignora el puntaje variable del archivo fuente.
+El banco fuente contiene 37 preguntas en `src/data/cultura_general_colombia.json`, sobre historia, cultura, patrimonio y símbolos del país. Cada partida usa las diez preguntas fijas listadas en `src/data/seleccion_partida.json`. La puntuación del juego es 10 por acierto y 0 por error; se ignora el puntaje variable del archivo fuente.
 
 ## Requisitos
 

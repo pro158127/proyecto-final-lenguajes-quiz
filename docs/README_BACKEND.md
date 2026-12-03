@@ -2,7 +2,7 @@
 
 ## Propósito
 
-El backend es la capa de servidor de la trivia de regionalismos colombianos. Está construido con Route Handlers de Next.js en runtime Node.js; aplica las reglas del juego, expone la API para el frontend y usa Supabase para guardar partidas y consultar la clasificación.
+El backend es la capa de servidor de la trivia de cultura general e historia de Colombia. Está construido con Route Handlers de Next.js en runtime Node.js; aplica las reglas del juego, expone la API para el frontend y usa Supabase para guardar partidas y consultar la clasificación.
 
 El navegador no se conecta directamente a Supabase ni decide el puntaje. La respuesta correcta solo se devuelve después de confirmar una opción válida.
 

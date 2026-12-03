@@ -18,7 +18,7 @@ const ORIGEN_PERMITIDO = 'http://localhost:3000';
 const FORMATO_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const leerDatos = (nombre) => JSON.parse(readFileSync(new URL(`../src/data/${nombre}`, import.meta.url), 'utf8'));
-const preguntas = selectGameQuestions(leerDatos('regionalismos_colombia.json'), leerDatos('seleccion_partida.json'))
+const preguntas = selectGameQuestions(leerDatos('cultura_general_colombia.json'), leerDatos('seleccion_partida.json'))
   .map((origen, indice) => new Question(origen, indice + 1));
 
 const partidas = new Map();

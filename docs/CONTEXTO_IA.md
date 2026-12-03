@@ -4,13 +4,13 @@
 
 ## Proyecto y objetivo
 
-Reto Quiz es una trivia individual de regionalismos colombianos. El jugador escribe un alias, responde diez preguntas de opción múltiple, consulta su resultado y puede ver las cinco mejores partidas.
+Reto Quiz es una trivia individual de cultura general e historia de Colombia. El jugador escribe un alias, responde diez preguntas de opción múltiple, consulta su resultado y puede ver las cinco mejores partidas.
 
 - **Repositorio:** `pro158127/proyecto-final-lenguajes-quiz`
 - **Rama principal:** `main`
 - **Stack acordado:** Next.js sobre Node.js, Supabase y despliegue en Vercel. No incorporar otro framework o proveedor de base de datos sin acuerdo del equipo.
 - **Entrega planificada:** 3 de diciembre de 2026.
-- **Tema y banco:** regionalismos colombianos; el banco del proyecto está en `src/` y provino del archivo compartido por el equipo.
+- **Tema y banco:** cultura general e historia colombiana; el banco de 37 preguntas versionado está en `src/data/cultura_general_colombia.json`.
 
 ## Estado integrado
 
@@ -19,7 +19,7 @@ El PR [#16](https://github.com/pro158127/proyecto-final-lenguajes-quiz/pull/16) 
 El PR integró:
 
 - Requisitos, arquitectura, roadmap y responsabilidades iniciales.
-- Banco de regionalismos y lógica de preguntas/partidas.
+- Banco de cultura general e historia de Colombia y lógica de preguntas/partidas.
 - Route Handlers de Next.js para crear/recuperar partidas, enviar respuestas y consultar clasificación.
 - Integración de persistencia con Supabase en el código y una migración SQL.
 - Contratos HTTP y ejemplos de requests/responses para conectar el frontend.

@@ -28,12 +28,12 @@ La pantalla y la acción que dispara cada llamada están especificadas en [FRONT
   "id": "q-01",
   "position": 1,
   "total": 10,
-  "prompt": "¿Qué significa «parce» en Antioquia?",
+  "prompt": "¿Qué hecho se conmemora en Colombia el 20 de julio?",
   "options": [
-    { "id": "A", "label": "Una moneda antigua" },
-    { "id": "B", "label": "Un baile típico" },
-    { "id": "C", "label": "Amigo, compañero o parcero" },
-    { "id": "D", "label": "Un plato de fríjoles" }
+    { "id": "A", "label": "La batalla de Boyacá" },
+    { "id": "B", "label": "El inicio del proceso independentista en Santa Fe de Bogotá, en 1810" },
+    { "id": "C", "label": "La separación de Panamá" },
+    { "id": "D", "label": "La promulgación de la Constitución de 1991" }
   ]
 }
 ```
@@ -98,12 +98,12 @@ No enviar `gameId`, preguntas, opciones correctas ni puntaje. El servidor recort
     "id": "q-01",
     "position": 1,
     "total": 10,
-    "prompt": "¿Qué significa «parce» en Antioquia?",
+    "prompt": "¿Qué hecho se conmemora en Colombia el 20 de julio?",
     "options": [
-      { "id": "A", "label": "Una moneda antigua" },
-      { "id": "B", "label": "Un baile típico" },
-      { "id": "C", "label": "Amigo, compañero o parcero" },
-      { "id": "D", "label": "Un plato de fríjoles" }
+      { "id": "A", "label": "La batalla de Boyacá" },
+      { "id": "B", "label": "El inicio del proceso independentista en Santa Fe de Bogotá, en 1810" },
+      { "id": "C", "label": "La separación de Panamá" },
+      { "id": "D", "label": "La promulgación de la Constitución de 1991" }
     ]
   }
 }
