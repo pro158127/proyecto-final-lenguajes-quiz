@@ -81,6 +81,7 @@
  * @typedef {object} FilaClasificacion
  * @property {number} rank
  * @property {string} alias
+ * @property {string | null} [avatarId] Null si la partida se creó sin avatar.
  * @property {number} correctCount
  * @property {number} incorrectCount
  * @property {number} score

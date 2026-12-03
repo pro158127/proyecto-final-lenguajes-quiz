@@ -2,7 +2,7 @@
 
 ## Propósito
 
-El backend es la capa de servidor de la trivia de regionalismos colombianos. Está construido con Route Handlers de Next.js en runtime Node.js; aplica las reglas del juego, expone la API para el frontend y usa Supabase para guardar partidas y consultar la clasificación.
+El backend es la capa de servidor de la trivia de cultura general e historia de Colombia. Está construido con Route Handlers de Next.js en runtime Node.js; aplica las reglas del juego, expone la API para el frontend y usa Supabase para guardar partidas y consultar la clasificación.
 
 El navegador no se conecta directamente a Supabase ni decide el puntaje. La respuesta correcta solo se devuelve después de confirmar una opción válida.
 
@@ -50,7 +50,7 @@ Requisitos: Node.js 22 y un proyecto Supabase. Se pide Node 22 porque la integra
 1. Instala dependencias con `npm ci`.
 2. Copia `.env.example` a `.env.local`.
 3. Configura `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` en `.env.local`.
-4. Aplica `supabase/migrations/20261121000000_quiz_schema.sql` en el proyecto Supabase.
+4. Aplica en el proyecto Supabase, en orden, `supabase/migrations/20261121000000_quiz_schema.sql` y después `supabase/migrations/20261203000000_add_avatar_id_to_game_sessions.sql`.
 5. Ejecuta `supabase/verify_quiz_schema.sql` en el SQL Editor de Supabase para comprobar tablas, columnas, RLS, restricciones e `apply_game_answer`.
 6. Inicia la aplicación con `npm run dev`.
 

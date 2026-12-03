@@ -4,6 +4,7 @@ export async function insertGameSession(game) {
   const { error } = await getSupabase().from('game_sessions').insert({
     id: game.id,
     alias: game.alias,
+    avatar_id: game.avatarId,
     current_position: game.currentPosition,
     answers: game.answers,
     status: game.status,
@@ -55,12 +56,13 @@ export async function findGameResult(gameId) {
 
 export async function getTopResults(limit) {
   const { data, error } = await getSupabase().from('game_results')
-    .select('id, alias, correct_count, score, created_at, sequence')
+    .select('id, alias, correct_count, score, created_at, sequence, game_sessions(avatar_id)')
     .order('score', { ascending: false }).order('sequence', { ascending: true }).limit(limit);
   if (error) throw error;
   return (data ?? []).map((row, index) => ({
     rank: index + 1,
     alias: row.alias,
+    avatarId: row.game_sessions?.avatar_id ?? null,
     correctCount: row.correct_count,
     incorrectCount: 10 - row.correct_count,
     score: row.score,

@@ -2,12 +2,13 @@ import { DomainError } from './errors.js';
 
 export class Partida {
   constructor({ gameId, alias, questions, createdAt, currentPosition = 0, answers = [], status = 'IN_PROGRESS',
-    expiresAt, lastQuestionId = null, lastOptionId = null, lastResponse = null }) {
+    expiresAt, lastQuestionId = null, lastOptionId = null, lastResponse = null, avatarId = null }) {
     if (!Array.isArray(questions) || questions.length !== 10) {
       throw new DomainError('INVALID_QUESTION_SELECTION', 'La partida debe tener diez preguntas.', 500);
     }
     this.id = gameId;
     this.alias = alias;
+    this.avatarId = avatarId;
     this.questions = questions;
     this.currentPosition = currentPosition;
     this.answers = answers;
@@ -59,6 +60,7 @@ export class Partida {
     const updated = new Partida({
       gameId: this.id,
       alias: this.alias,
+      avatarId: this.avatarId,
       questions: this.questions,
       createdAt: this.createdAt,
       expiresAt: this.expiresAt,

@@ -58,6 +58,11 @@ function tableQuery(table) {
         return Promise.resolve({ data: null, error: new Error(tableFailures.get(table)) }).then(resolve, reject);
       }
       const rows = selectRows(table, filters);
+      if (table === 'game_results') {
+        rows.forEach((row) => {
+          row.game_sessions = { avatar_id: sessions.get(row.game_id)?.avatar_id ?? null };
+        });
+      }
       rows.sort((left, right) => {
         for (const { column, ascending } of orderings) {
           const compared = left[column] < right[column] ? -1 : left[column] > right[column] ? 1 : 0;
@@ -170,6 +175,7 @@ test('el ciclo de partida persiste respuestas, resultado final y reintentos idem
   const created = await createResponse.json();
   assert.equal(created.status, 'IN_PROGRESS');
   assert.equal(sessions.get(created.gameId).alias, 'Prueba ciclo');
+  assert.equal(sessions.get(created.gameId).avatar_id, null);
 
   const recoveredResponse = await getGame(
     new Request(`http://localhost/api/games/${created.gameId}`),
@@ -253,16 +259,42 @@ test('una sesión expirada no se recupera ni acepta respuestas', async () => {
   assert.equal(rpcCalls, 0);
 });
 
+test('POST /api/games guarda un avatar válido', async () => {
+  const response = await createGame(jsonRequest('http://localhost/api/games', {
+    alias: 'Avatar válido',
+    avatarId: 'jaguar',
+  }));
+  assert.equal(response.status, 201);
+
+  const game = await response.json();
+  assert.equal(sessions.get(game.gameId).avatar_id, 'jaguar');
+});
+
+test('POST /api/games rechaza un avatar inválido antes de guardar', async () => {
+  const response = await createGame(jsonRequest('http://localhost/api/games', {
+    alias: 'Avatar inválido',
+    avatarId: 'dragon',
+  }));
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), {
+    error: { code: 'INVALID_AVATAR', message: 'Selecciona un avatar válido.' },
+  });
+  assert.equal(sessions.size, 0);
+});
+
 test('la clasificación devuelve los cinco mejores, desempata por secuencia y admite lista vacía', async () => {
   const fixtures = [
-    { game_id: 'game-100', alias: 'Puntaje máximo', correct_count: 10, score: 100, created_at: '2026-12-01T10:00:00Z', sequence: 10 },
-    { game_id: 'game-90-b', alias: 'Empate posterior', correct_count: 9, score: 90, created_at: '2026-12-01T09:00:00Z', sequence: 7 },
-    { game_id: 'game-90-a', alias: 'Empate anterior', correct_count: 9, score: 90, created_at: '2026-12-01T11:00:00Z', sequence: 3 },
-    { game_id: 'game-80-b', alias: 'Ochenta posterior', correct_count: 8, score: 80, created_at: '2026-12-01T08:00:00Z', sequence: 9 },
-    { game_id: 'game-80-a', alias: 'Ochenta anterior', correct_count: 8, score: 80, created_at: '2026-12-01T12:00:00Z', sequence: 2 },
-    { game_id: 'game-70', alias: 'Sexto lugar', correct_count: 7, score: 70, created_at: '2026-12-01T07:00:00Z', sequence: 1 },
+    { game_id: 'game-100', alias: 'Puntaje máximo', correct_count: 10, score: 100, created_at: '2026-12-01T10:00:00Z', sequence: 10, avatar_id: 'guacamaya' },
+    { game_id: 'game-90-b', alias: 'Empate posterior', correct_count: 9, score: 90, created_at: '2026-12-01T09:00:00Z', sequence: 7, avatar_id: null },
+    { game_id: 'game-90-a', alias: 'Empate anterior', correct_count: 9, score: 90, created_at: '2026-12-01T11:00:00Z', sequence: 3, avatar_id: 'tucan' },
+    { game_id: 'game-80-b', alias: 'Ochenta posterior', correct_count: 8, score: 80, created_at: '2026-12-01T08:00:00Z', sequence: 9, avatar_id: null },
+    { game_id: 'game-80-a', alias: 'Ochenta anterior', correct_count: 8, score: 80, created_at: '2026-12-01T12:00:00Z', sequence: 2, avatar_id: 'condor' },
+    { game_id: 'game-70', alias: 'Sexto lugar', correct_count: 7, score: 70, created_at: '2026-12-01T07:00:00Z', sequence: 1, avatar_id: 'perezoso' },
   ];
-  fixtures.forEach((result) => results.set(result.game_id, result));
+  fixtures.forEach((result) => {
+    results.set(result.game_id, result);
+    sessions.set(result.game_id, { avatar_id: result.avatar_id });
+  });
 
   const response = await getLeaderboard(new Request('http://localhost/api/leaderboard?limit=5'));
   assert.equal(response.status, 200);
@@ -275,6 +307,13 @@ test('la clasificación devuelve los cinco mejores, desempata por secuencia y ad
     'Ochenta posterior',
   ]);
   assert.deepEqual(leaderboard.items.map((item) => item.rank), [1, 2, 3, 4, 5]);
+  assert.deepEqual(leaderboard.items.map((item) => item.avatarId), [
+    'guacamaya',
+    'tucan',
+    null,
+    'condor',
+    null,
+  ]);
 
   results.clear();
   const emptyResponse = await getLeaderboard(new Request('http://localhost/api/leaderboard?limit=5'));

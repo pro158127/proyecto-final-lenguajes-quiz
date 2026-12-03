@@ -2,7 +2,7 @@
 
 ## Propósito y alcance
 
-La aplicación permite que una persona juegue una trivia individual de diez preguntas, obtenga un resultado y consulte las mejores partidas guardadas. El tema de las preguntas se confirmará por el equipo. No se incluyen cuentas, contraseñas, multijugador, pagos, inteligencia artificial ni editor de preguntas.
+La aplicación permite que una persona juegue una trivia individual de diez preguntas sobre cultura general e historia de Colombia, obtenga un resultado y consulte las mejores partidas guardadas. No se incluyen cuentas, contraseñas, multijugador, pagos, inteligencia artificial ni editor de preguntas.
 
 ## Requisitos funcionales
 

@@ -6,7 +6,7 @@ import { answerQuestion, createGame, Partida } from '../../src/domain/game.js';
 import { Question } from '../../src/domain/question.js';
 import { normalizeAlias, selectGameQuestions } from '../../src/domain/validation.js';
 
-const bank = JSON.parse(readFileSync(resolve('src/data/regionalismos_colombia.json'), 'utf8'));
+const bank = JSON.parse(readFileSync(resolve('src/data/cultura_general_colombia.json'), 'utf8'));
 const selection = JSON.parse(readFileSync(resolve('src/data/seleccion_partida.json'), 'utf8'));
 const questions = selectGameQuestions(bank, selection).map((source, index) => new Question(source, index + 1));
 const first = questions[0];
@@ -61,6 +61,14 @@ test('la selección fija contiene diez preguntas válidas y únicas', () => {
   assert.equal(questions.length, 10);
   assert.equal(new Set(selection.question_ids).size, 10);
   assert.equal(new Set(questions.map((question) => question.region)).size, 10);
+});
+
+test('el banco completo contiene preguntas temáticas de cultura e historia', () => {
+  assert.equal(bank.preguntas.length, bank.total_preguntas);
+  assert.equal(bank.preguntas.length, 37);
+  assert.ok(bank.preguntas.every((question) => typeof question.tema === 'string' && question.tema.length > 0));
+  assert.ok(bank.preguntas.every((question) => !('palabra' in question)));
+  assert.ok(bank.preguntas.every((question) => !question.pregunta.includes('¿Qué significa «')));
 });
 
 test('una partida rechaza IDs de pregunta fuera de la secuencia', () => {

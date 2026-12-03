@@ -6,7 +6,7 @@ import { textos } from '../textos.js';
  * Cualquier otra implementación debe ofrecer estas mismas cuatro funciones.
  *
  * @typedef {object} RepositorioPartidas
- * @property {(alias: string) => Promise<import('../tipos.js').PartidaCreada>} iniciar
+ * @property {(alias: string, idAvatar?: string) => Promise<import('../tipos.js').PartidaCreada>} iniciar
  * @property {(idPartida: string) => Promise<import('../tipos.js').EstadoDePartida>} obtener
  * @property {(idPartida: string, idPregunta: string, idOpcion: import('../tipos.js').IdOpcion)
  *   => Promise<import('../tipos.js').Retroalimentacion>} responder
@@ -23,8 +23,9 @@ export function crearRepositorioPartidasApi(pedir) {
   const rutaPartida = (idPartida) => `/games/${encodeURIComponent(idPartida)}`;
 
   return {
-    iniciar(alias) {
-      return pedir('/games', { metodo: 'POST', cuerpo: { alias } });
+    iniciar(alias, idAvatar) {
+      // El avatar es opcional en el contrato: sin él no se envía el campo.
+      return pedir('/games', { metodo: 'POST', cuerpo: { alias, ...(idAvatar && { avatarId: idAvatar }) } });
     },
 
     obtener(idPartida) {

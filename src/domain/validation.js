@@ -11,6 +11,16 @@ export function normalizeAlias(value) {
   return alias;
 }
 
+const AVATAR_IDS = new Set(['guacamaya', 'jaguar', 'tucan', 'perezoso', 'condor']);
+
+export function normalizeAvatarId(value) {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'string' || !AVATAR_IDS.has(value)) {
+    throw new DomainError('INVALID_AVATAR', 'Selecciona un avatar válido.');
+  }
+  return value;
+}
+
 export function validateSourceBank(bank) {
   if (!bank || !Array.isArray(bank.preguntas) || bank.preguntas.length < 10) {
     throw new DomainError('INVALID_QUESTION_BANK', 'El banco debe tener al menos diez preguntas.', 500);

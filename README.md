@@ -1,8 +1,8 @@
 # Sabe a Colombia · Reto Quiz
 
-Trivia web de un solo jugador sobre regionalismos de Colombia, proyecto final de Lenguajes de Programación. El jugador escribe un alias, responde diez preguntas de cuatro opciones, recibe un puntaje sobre 100 y consulta las cinco mejores partidas. La mascota es Frontino.
+Trivia web de un solo jugador sobre cultura general e historia de Colombia, proyecto final de Lenguajes de Programación. El jugador escribe un alias, responde diez preguntas de cuatro opciones, recibe un puntaje sobre 100 y consulta las cinco mejores partidas. La mascota es Frontino.
 
-El banco tiene 37 preguntas; cada partida usa diez fijas (`src/data/`). Cada acierto suma 10 puntos y cada error 0.
+El banco (`src/data/cultura_general_colombia.json`) tiene 37 preguntas sobre historia, cultura, patrimonio y símbolos del país; cada partida usa las diez fijas de `src/data/seleccion_partida.json`. Cada acierto suma 10 puntos y cada error 0.
 
 **Aplicación desplegada:** https://proyecto-final-lenguajes-quiz.vercel.app
 
@@ -31,7 +31,7 @@ Copy-Item .env.example .env.local
 
 ## Desarrollo
 
-**Con Supabase:** aplica `supabase/migrations/20261121000000_quiz_schema.sql`, verifica con `supabase/verify_quiz_schema.sql`, completa las dos variables de Supabase en `.env.local` y ejecuta lo siguiente. Cada partida completada entra a la clasificación real.
+**Con Supabase:** aplica en orden `supabase/migrations/20261121000000_quiz_schema.sql` y después `supabase/migrations/20261203000000_add_avatar_id_to_game_sessions.sql`, verifica con `supabase/verify_quiz_schema.sql`, completa las dos variables de Supabase en `.env.local` y ejecuta lo siguiente. Cada partida completada entra a la clasificación real.
 
 ```powershell
 npm run dev
@@ -78,7 +78,7 @@ API: [docs/CONTRATOS_API.md](docs/CONTRATOS_API.md).
 - **Interfaz:** `app/` y `components/` (en `app/api/` están las rutas HTTP).
 - **Lógica del cliente:** `src/client/` (API, repositorio, estado y textos).
 - **Backend:** `src/domain/` (reglas) y `src/server/` (servicios y acceso a Supabase).
-- **Datos:** tablas `game_sessions` y `game_results`; el navegador solo recuerda el alias.
+- **Datos:** tablas `game_sessions` y `game_results`; el navegador guarda el alias y el avatar.
 - **Paradigma:** clases en el dominio (`Partida`, `Question`), un reductor puro en el cliente, `async`/`await`, arreglos para datos ordenados y `Map` para búsquedas.
 
 Detalle: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
@@ -92,7 +92,10 @@ Detalle: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Mejora voluntaria
 
-Por definir.
+**Perfil y avatares.** En la portada se escoge uno de cinco avatares junto al alias (`components/SelectorAvatar.js`).
+El perfil es local, sin cuenta: se guarda en `localStorage` y aparece precargado (`src/client/repositorios/repositorio-perfil-local.js`).
+Al crear la partida se envía `avatarId`, que el backend valida y guarda (`src/domain/validation.js`, `src/server/`).
+La clasificación muestra el avatar de cada partida (`components/FilaClasificacion.js`); la lista admitida está en `src/client/logica/avatares.js`.
 
 ## Despliegue en Vercel
 
@@ -114,6 +117,7 @@ URL: https://proyecto-final-lenguajes-quiz.vercel.app · Versión de Node en Ver
 - Diez preguntas fijas y en el mismo orden; sin niveles, modos ni cuentas.
 - La API no devuelve la explicación de las preguntas, así que no hay dato curioso.
 - La limpieza de sesiones expiradas no está definida.
+- El avatar no aparece en la partida ni en el resultado, y no hay pantallas separadas de perfil.
 - `package.json` aún declara `node >=20.9` (por completar).
 
 ## Equipo

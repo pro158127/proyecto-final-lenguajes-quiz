@@ -2,16 +2,24 @@
 export const textos = Object.freeze({
   nombreApp: 'Sabe a Colombia',
   metadatos: Object.freeze({
-    titulo: 'Sabe a Colombia | Trivia de regionalismos',
-    descripcion: 'Trivia para poner a prueba lo que sabes de los regionalismos colombianos.',
+    titulo: 'Sabe a Colombia | Cultura general e historia',
+    descripcion: 'Trivia para poner a prueba lo que sabes de la historia y la cultura de Colombia.',
   }),
   inicio: Object.freeze({
-    titulo: '¿Qué tanto sabes de los regionalismos de Colombia?',
-    descripcion: 'Una trivia de diez preguntas para recorrer palabras y expresiones de distintas regiones.',
+    titulo: '¿Qué tanto sabes de Colombia?',
+    descripcion: 'Una trivia de diez preguntas sobre la historia, la cultura y el patrimonio del país.',
     etiquetaAlias: 'Alias',
     ayudaAlias: 'Entre 2 y 20 caracteres.',
     iniciar: '¡Hágale, a jugar!',
     creando: 'Armando su partida…',
+    leyendaAvatar: 'Escoja su avatar',
+  }),
+  avatares: Object.freeze({
+    guacamaya: 'Guacamaya',
+    jaguar: 'Jaguar',
+    tucan: 'Tucán',
+    perezoso: 'Perezoso',
+    condor: 'Cóndor',
   }),
   partida: Object.freeze({
     cargando: 'Un momentico, ya llega la pregunta…',
@@ -74,5 +82,6 @@ export const textos = Object.freeze({
   errores: Object.freeze({
     sinConexion: 'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.',
     respuestaInvalida: 'El servidor respondió algo que no entendimos. Inténtalo de nuevo.',
+    avatarInvalido: 'Ese avatar no está disponible. Escoge otro y vuelve a iniciar la partida.',
   }),
 });

@@ -1,5 +1,6 @@
 import { formatearFecha } from '../src/client/logica/clasificacion.js';
 import { textos } from '../src/client/textos.js';
+import Avatar from './Avatar.js';
 import estilos from './FilaClasificacion.module.css';
 
 const PODIO = { 1: 'primero', 2: 'segundo', 3: 'tercero' };
@@ -14,6 +15,7 @@ export default function FilaClasificacion({ fila }) {
         <span className="solo-lectores">{textos.clasificacion.posicion(fila.rank)}</span>
         <span aria-hidden="true">{fila.rank}</span>
       </span>
+      <Avatar idAvatar={fila.avatarId} tamano="fila" />
       <span className={estilos.datos}>
         <span className={estilos.alias}>{fila.alias}</span>
         <span className={estilos.detalle}>

@@ -2,7 +2,7 @@
 
 ## Decisión general
 
-Aplicación web pequeña con Next.js sobre Node.js. Next.js sirve las páginas y expone Route Handlers HTTP como backend; Supabase proporciona la persistencia. Vercel despliega el proyecto. El tema es regionalismos de Colombia. El banco fuente y la selección fija de diez preguntas son contenido versionado; no se necesita editor de preguntas.
+Aplicación web pequeña con Next.js sobre Node.js. Next.js sirve las páginas y expone Route Handlers HTTP como backend; Supabase proporciona la persistencia. Vercel despliega el proyecto. El tema es cultura general e historia de Colombia. El banco fuente y la selección fija de diez preguntas son contenido versionado; no se necesita editor de preguntas.
 
 ## Flujo principal
 
@@ -37,7 +37,7 @@ El backend valida y calcula el puntaje; no confía en un total calculado solo po
 ├── public/                              # Recursos estáticos propios
 ├── src/
 │   ├── data/
-│   │   ├── regionalismos_colombia.json # Banco fuente (37 preguntas)
+│   │   ├── cultura_general_colombia.json # Banco fuente (37 preguntas)
 │   │   └── seleccion_partida.json      # Diez IDs fijos por partida básica
 │   ├── client/api-client.js             # Consumo de la API desde UI
 │   ├── domain/                          # Validación, Pregunta, Partida y reglas puras

@@ -1,12 +1,13 @@
 /**
  * Qué debe ofrecer la pantalla ante cada error (docs/CONTRATOS_API.md).
  *
- * @typedef {'corregir-alias' | 'reintentar' | 'recuperar-partida' | 'ver-resultado' | 'volver-inicio'} AccionError
+ * @typedef {'corregir-alias' | 'corregir-avatar' | 'reintentar' | 'recuperar-partida' | 'ver-resultado' | 'volver-inicio'} AccionError
  */
 
 /** @type {Readonly<Record<string, AccionError>>} */
 const ACCIONES = Object.freeze({
   INVALID_ALIAS: 'corregir-alias',
+  INVALID_AVATAR: 'corregir-avatar',
   // La opción queda bloqueada tras un fallo; recargar la pregunta permite elegir una válida.
   INVALID_ANSWER: 'recuperar-partida',
   QUESTION_OUT_OF_ORDER: 'recuperar-partida',
