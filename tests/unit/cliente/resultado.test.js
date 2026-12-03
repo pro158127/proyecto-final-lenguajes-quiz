@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ErrorApi } from '../../../src/client/api/error-api.js';
-import { cargarResultado, mensajeSegunPuntaje } from '../../../src/client/logica/resultado.js';
+import { cargarResultado, mensajeSegunPuntaje, PUNTAJE_ALTO, PUNTAJE_MEDIO } from '../../../src/client/logica/resultado.js';
 
 const resultado = { id: 'r', alias: 'Luna', correctCount: 7, incorrectCount: 3, score: 70 };
 const con = (obtener) => ({ obtener });
@@ -30,8 +30,18 @@ test('un fallo de lectura conserva el mensaje del servidor', async () => {
   assert.deepEqual(estado, { fase: 'error', mensaje: 'No se encontró la partida.', accion: 'volver-inicio' });
 });
 
-test('el mensaje cambia entre puntaje bajo y alto', () => {
-  assert.notEqual(mensajeSegunPuntaje(60), mensajeSegunPuntaje(70));
-  assert.equal(mensajeSegunPuntaje(0), mensajeSegunPuntaje(60));
-  assert.equal(mensajeSegunPuntaje(70), mensajeSegunPuntaje(100));
+test('la frase final cambia justo en los límites de cada rango', () => {
+  const bajo = mensajeSegunPuntaje(0);
+  const medio = mensajeSegunPuntaje(PUNTAJE_MEDIO);
+  const alto = mensajeSegunPuntaje(PUNTAJE_ALTO);
+  assert.equal(new Set([bajo, medio, alto]).size, 3);
+  assert.equal(mensajeSegunPuntaje(PUNTAJE_MEDIO - 10), bajo);
+  assert.equal(mensajeSegunPuntaje(PUNTAJE_ALTO - 10), medio);
+  assert.equal(mensajeSegunPuntaje(100), alto);
+
+  // Límites exactos, escritos como números para que cambiar un umbral haga fallar la prueba.
+  assert.equal(mensajeSegunPuntaje(39), bajo);
+  assert.equal(mensajeSegunPuntaje(40), medio);
+  assert.equal(mensajeSegunPuntaje(69), medio);
+  assert.equal(mensajeSegunPuntaje(70), alto);
 });

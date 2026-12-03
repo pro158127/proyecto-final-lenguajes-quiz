@@ -7,6 +7,7 @@ import './styles.css';
 const inter = Inter({ subsets: ['latin'], variable: '--fuente-inter' });
 
 export const metadata = {
+  applicationName: textos.nombreApp,
   title: textos.metadatos.titulo,
   description: textos.metadatos.descripcion,
 };

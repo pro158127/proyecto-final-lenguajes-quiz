@@ -7,6 +7,7 @@ import { repositorioPartidas } from '../src/client/repositorios/index.js';
 import { textos } from '../src/client/textos.js';
 import Boton from './Boton.js';
 import ErrorPantalla from './ErrorPantalla.js';
+import Frontino from './Frontino.js';
 import estilos from './PantallaResultado.module.css';
 import TarjetaEstadistica from './TarjetaEstadistica.js';
 
@@ -64,6 +65,7 @@ export default function PantallaResultado({ idPartida }) {
 
   return (
     <main className={estilos.resultado}>
+      <Frontino />
       <h1 className={estilos.titulo} ref={titulo} tabIndex={-1}>{mensajeSegunPuntaje(resultado.score)}</h1>
       <p className={estilos.alias}>{resultado.alias}</p>
       <p className={estilos.marcador}>

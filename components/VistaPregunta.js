@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import { marcaDeOpcion } from '../src/client/logica/estado-partida.js';
+import { fraseFrontino } from '../src/client/logica/frase-frontino.js';
 import { textos } from '../src/client/textos.js';
 import BarraProgreso from './BarraProgreso.js';
 import Boton from './Boton.js';
+import BurbujaFrontino from './BurbujaFrontino.js';
 import OpcionRespuesta from './OpcionRespuesta.js';
 import estilos from './PantallaPartida.module.css';
 
@@ -102,6 +104,10 @@ export default function VistaPregunta({ estado, alias, alSeleccionar, alConfirma
             </p>
           )}
         </div>
+        {/* Acompaña a la retroalimentación; queda fuera de la región anunciada para no repetirla. */}
+        {respondida && (
+          <BurbujaFrontino mensaje={fraseFrontino(estado.esCorrecta, !estado.siguiente)} />
+        )}
         {fallo && <p className={estilos.error} role="alert" ref={mensajeFallo} tabIndex={-1}>{fallo.mensaje}</p>}
 
         <div className={estilos.acciones}>{accionPrincipal()}</div>

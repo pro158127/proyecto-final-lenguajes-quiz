@@ -2,8 +2,9 @@ import { CODIGOS_CLIENTE } from '../api/error-api.js';
 import { textos } from '../textos.js';
 import { accionParaError } from './acciones-error.js';
 
-/** Desde este puntaje se celebra. El umbral es de presentación y no cambia el resultado. */
-const PUNTAJE_ALTO = 70;
+/** Rangos de la frase final. Son de presentación y no cambian el resultado. */
+export const PUNTAJE_ALTO = 70;
+export const PUNTAJE_MEDIO = 40;
 
 /**
  * @typedef {{ fase: 'listo', resultado: import('../tipos.js').Resultado }
@@ -42,5 +43,7 @@ function esResultadoCompleto(resultado) {
 
 /** @param {number} puntaje */
 export function mensajeSegunPuntaje(puntaje) {
-  return puntaje >= PUNTAJE_ALTO ? textos.resultado.puntajeAlto : textos.resultado.puntajeBajo;
+  if (puntaje >= PUNTAJE_ALTO) return textos.resultado.puntajeAlto;
+  if (puntaje >= PUNTAJE_MEDIO) return textos.resultado.puntajeMedio;
+  return textos.resultado.puntajeBajo;
 }

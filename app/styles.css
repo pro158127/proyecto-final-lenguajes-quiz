@@ -18,6 +18,7 @@
   --color-azul-oscuro: #002663;
   --color-amarillo-suave: #fff3cd;
   --color-azul-suave: #e6eef9;
+  --color-fondo-frontino: #fcf4e0; /* Fondo propio de la imagen de la mascota. */
 
   /* Estados. Los tonos "texto" son los ajustados para contraste AA. */
   --color-acierto: #1e9e5a;
@@ -85,6 +86,12 @@ a {
 :focus-visible {
   outline: 3px solid var(--color-azul);
   outline-offset: 3px;
+}
+
+/* Los encabezados reciben foco solo por código, para orientar al lector de pantalla: no son
+   controles, así que no muestran contorno. Botones, enlaces y radios lo conservan. */
+h1[tabindex='-1']:focus-visible {
+  outline: none;
 }
 
 /* Texto disponible para lectores de pantalla sin ocupar espacio visible. */
