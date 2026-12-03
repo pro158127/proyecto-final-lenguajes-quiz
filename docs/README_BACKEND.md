@@ -50,7 +50,7 @@ Requisitos: Node.js 22 y un proyecto Supabase. Se pide Node 22 porque la integra
 1. Instala dependencias con `npm ci`.
 2. Copia `.env.example` a `.env.local`.
 3. Configura `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` en `.env.local`.
-4. Aplica `supabase/migrations/20261121000000_quiz_schema.sql` en el proyecto Supabase.
+4. Aplica en el proyecto Supabase, en orden, `supabase/migrations/20261121000000_quiz_schema.sql` y después `supabase/migrations/20261203000000_add_avatar_id_to_game_sessions.sql`.
 5. Ejecuta `supabase/verify_quiz_schema.sql` en el SQL Editor de Supabase para comprobar tablas, columnas, RLS, restricciones e `apply_game_answer`.
 6. Inicia la aplicación con `npm run dev`.
 

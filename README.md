@@ -31,7 +31,7 @@ Copy-Item .env.example .env.local
 
 ## Desarrollo
 
-**Con Supabase:** aplica `supabase/migrations/20261121000000_quiz_schema.sql`, verifica con `supabase/verify_quiz_schema.sql`, completa las dos variables de Supabase en `.env.local` y ejecuta lo siguiente. Cada partida completada entra a la clasificación real.
+**Con Supabase:** aplica en orden `supabase/migrations/20261121000000_quiz_schema.sql` y después `supabase/migrations/20261203000000_add_avatar_id_to_game_sessions.sql`, verifica con `supabase/verify_quiz_schema.sql`, completa las dos variables de Supabase en `.env.local` y ejecuta lo siguiente. Cada partida completada entra a la clasificación real.
 
 ```powershell
 npm run dev
