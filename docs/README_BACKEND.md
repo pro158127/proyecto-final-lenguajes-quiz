@@ -45,7 +45,7 @@ La ruta `/diagnostico`, habilitada solo con `HABILITAR_DIAGNOSTICO=1`, sirve tem
 
 ## Configuración local
 
-Requisitos: Node.js 20.9 o superior y un proyecto Supabase.
+Requisitos: Node.js 22 y un proyecto Supabase. Se pide Node 22 porque la integración continua usa esa versión y `@supabase/supabase-js` la requiere.
 
 1. Instala dependencias con `npm ci`.
 2. Copia `.env.example` a `.env.local`.
@@ -90,7 +90,7 @@ En la primera entrega, `npm test` pasó con 17 pruebas y `npm run build` complet
 
 ## Despliegue en Vercel
 
-El repositorio no está enlazado a un proyecto Vercel y no se ha confirmado un despliegue remoto. Para probarlo:
+Hay un proyecto desplegado en https://proyecto-final-lenguajes-quiz.vercel.app. Para configurar y probar un despliegue:
 
 1. Importa el repositorio en Vercel y conserva la detección automática del framework Next.js.
 2. En **Settings → Environment Variables**, agrega `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` para los entornos que vayas a probar (Preview y/o Production). La clave de servicio debe permanecer como variable de servidor: sin prefijo `NEXT_PUBLIC_`, no la guardes en Git ni la compartas en chats.

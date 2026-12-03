@@ -48,7 +48,7 @@ El backend valida y calcula el puntaje; no confía en un total calculado solo po
 │       └── repositories/                # Acceso Supabase a sesiones/resultados
 ├── tests/unit/                          # Pruebas puras del dominio
 ├── tests/api/                           # Contratos HTTP y ciclo de vida del backend
-├── tests/manual/                        # Registro P1–P7
+├── docs/PRUEBAS.md                      # Registro P1–P7
 ├── .env.example
 ├── package.json
 └── README.md
@@ -96,7 +96,7 @@ Consulta de clasificación: ordenar por `score DESC`, luego por `sequence ASC` (
 
 ## Configuración
 
-`.env.example` enumera solo nombres de variables, sin secretos. La configuración real va en variables de entorno locales ignoradas por Git y en los ajustes de Vercel. El backend usa `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`; la clave de servicio permanece solo en el servidor. El proyecto requiere Node.js 20.9 o superior para la versión actual de Next.js elegida.
+`.env.example` enumera solo nombres de variables, sin secretos. La configuración real va en variables de entorno locales ignoradas por Git y en los ajustes de Vercel. El backend usa `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`; la clave de servicio permanece solo en el servidor. El proyecto requiere Node.js 22, porque la integración continua usa esa versión y `@supabase/supabase-js` la requiere.
 
 ## Manejo de errores
 
